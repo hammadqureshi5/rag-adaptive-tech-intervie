@@ -1,6 +1,6 @@
 """Structured event log: one JSON object per line, in order, per session.
 
-Logs contain candidate answers (needed for replay) but never raw CV text.
+Logs contain answers and the ANONYMISED CV (both needed for replay), never the raw CV.
 """
 from __future__ import annotations
 
@@ -22,16 +22,26 @@ def _default(value: Any) -> Any:
     raise TypeError(f"not JSON serialisable: {type(value)}")
 
 
+def read_events(path: Path) -> list[dict[str, Any]]:
+    """Split on newline only: str.splitlines() also breaks on U+2028 and similar,
+    which can appear unescaped inside a candidate's answer or a PDF's text."""
+    return [json.loads(line) for line in path.read_text("utf-8").split("\n") if line]
+
+
 class EventLog:
     def __init__(self, session_id: str, path: Path | None = None,
-                 clock: Callable[[], float] = time.time):
+                 clock: Callable[[], float] = time.time, keep: int | None = None):
+        """keep=N resumes an existing log, discarding anything after its first N events
+        (left behind if the server stopped halfway through a step)."""
         self.session_id = session_id
         self.path = path
         self.events: list[dict[str, Any]] = []
         self._clock = clock
         if path:
             path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_text("", "utf-8")
+            self.events = read_events(path)[:keep] if keep and path.exists() else []
+            lines = [json.dumps(event, ensure_ascii=False) + "\n" for event in self.events]
+            path.write_text("".join(lines), "utf-8")
 
     def emit(self, event: str, **data: Any) -> None:
         record = {"seq": len(self.events), "ts": self._clock(),

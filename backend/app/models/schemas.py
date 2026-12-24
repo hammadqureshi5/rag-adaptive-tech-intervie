@@ -117,6 +117,7 @@ class BankQuestion(BaseModel):
     bloom_level: Bloom
     reference_answers: list[str] = Field(min_length=1)
     key_points: list[KeyPoint] = Field(min_length=1)
+    source: str = "curated"  # curated | generated (expert-approved)
 
 
 class Passage(BaseModel):
@@ -179,6 +180,19 @@ class SkillState(BaseModel):
     @property
     def remaining(self) -> int:
         return 0 if self.exhausted else max(0, self.budget - len(self.answers))
+
+
+class SessionSnapshot(BaseModel):
+    """Everything needed to continue an interview after a refresh or a server restart."""
+    jd: JDProfile
+    plan: InterviewPlan
+    states: list[SkillState]
+    current: InterviewQuestion | None
+    asked: list[InterviewQuestion]
+    ended: str | None
+    active_s: float
+    shown_at: float | None
+    events: int
 
 
 # ---- Report -------------------------------------------------------------

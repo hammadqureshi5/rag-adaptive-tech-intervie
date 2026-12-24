@@ -1,6 +1,7 @@
 # Project commands for Windows. Usage:
 #   .\run.ps1 setup            create .venv and install everything
 #   .\run.ps1 demo [options]   simulated interviews (e.g. --candidate a --no-models)
+#   .\run.ps1 api                start the API on http://127.0.0.1:8000 (docs at /docs)
 #   .\run.ps1 test [options]   run the test suite
 # If scripts are blocked: powershell -ExecutionPolicy Bypass -File run.ps1 demo
 $Task = $args[0]
@@ -36,7 +37,8 @@ try {
             & $Python -m spacy download en_core_web_sm; Assert-Success
         }
         'demo' { & $Python -m app.cli demo @Rest; Assert-Success }
+        'api' { & $Python -m uvicorn app.main:app --host 127.0.0.1 --port 8000 @Rest; Assert-Success }
         'test' { & $Python -m pytest @Rest; Assert-Success }
-        default { Write-Host 'Usage: .\run.ps1 setup | demo | test'; exit 1 }
+        default { Write-Host 'Usage: .\run.ps1 setup | demo | api | test'; exit 1 }
     }
 } finally { Pop-Location }

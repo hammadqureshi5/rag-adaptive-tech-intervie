@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import math
+import threading
 from typing import Protocol
 
 
@@ -22,9 +23,11 @@ class CrossEncoderReranker:
         from sentence_transformers import CrossEncoder
 
         self._model = CrossEncoder(model_name, device="cpu")
+        self._lock = threading.Lock()
         self._identity = torch.nn.Identity()  # raw logits; we normalise explicitly
 
     def logits(self, query: str, texts: list[str]) -> list[float]:
-        scores = self._model.predict([(query, t) for t in texts], activation_fn=self._identity,
-                                     show_progress_bar=False)
+        with self._lock:
+            scores = self._model.predict([(query, t) for t in texts], activation_fn=self._identity,
+                                         show_progress_bar=False)
         return [float(s) for s in scores]

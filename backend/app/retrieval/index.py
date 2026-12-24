@@ -62,7 +62,8 @@ def import_question_bank(path: Path, taxonomy: Taxonomy) -> ImportReport:
                     domain=(row["domain"] or "").strip(), tier=row["tier"],
                     bloom_level=(row["bloom_level"] or "").strip().lower(),
                     reference_answers=_split(row["reference_answers"]),
-                    key_points=[KeyPoint(text=t, weight=w) for t, w in zip(points, weights)]))
+                    key_points=[KeyPoint(text=t, weight=w) for t, w in zip(points, weights)],
+                    source=(row.get("source") or "curated").strip()))
                 seen.add(qid)
             except ValidationError as exc:
                 issues = "; ".join(f"{'.'.join(map(str, e['loc']))}: {e['msg']}" for e in exc.errors())
@@ -70,6 +71,19 @@ def import_question_bank(path: Path, taxonomy: Taxonomy) -> ImportReport:
             except ValueError as exc:
                 report.errors.append(f"{label}: {exc}")
     return report
+
+
+def save_question_bank(path: Path, questions: list[BankQuestion]) -> None:
+    """Write the whole bank, replacing the file atomically."""
+    temporary = path.with_suffix(".tmp")
+    with temporary.open("w", encoding="utf-8", newline="") as handle:
+        writer = csv.writer(handle)
+        writer.writerow([*REQUIRED_COLUMNS, "key_point_weights", "source"])
+        for q in questions:
+            writer.writerow([q.id, q.question, q.skill, q.domain, q.tier, q.bloom_level,
+                             "|".join(q.reference_answers), "|".join(k.text for k in q.key_points),
+                             "|".join(f"{k.weight:g}" for k in q.key_points), q.source])
+    temporary.replace(path)
 
 
 # ---- Passages -----------------------------------------------------------

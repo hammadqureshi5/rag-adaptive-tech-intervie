@@ -106,11 +106,24 @@ class PrivacySettings(_Section):
     store_raw_cv: bool
 
 
+class CandidateSettings(_Section):
+    show_scores: bool
+    show_skill: bool
+    show_feedback: bool
+
+
+class UploadSettings(_Section):
+    max_mb: float = Field(gt=0)
+    max_characters: int = Field(gt=0)
+
+
 class PathSettings(_Section):
     taxonomy: str
     question_bank: str
     passages: str
     logs: str
+    database: str
+    raw_cvs: str
 
 
 class Settings(_Section):
@@ -125,6 +138,8 @@ class Settings(_Section):
     adaptive: AdaptiveSettings
     report: ReportSettings
     privacy: PrivacySettings
+    candidate: CandidateSettings
+    uploads: UploadSettings
     paths: PathSettings
 
     def resolve(self, relative: str) -> Path:

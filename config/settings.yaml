@@ -72,10 +72,22 @@ report:
   required_level: {intern: 0.35, junior: 0.35, mid: 0.50, senior: 0.70, lead: 0.70}
 
 privacy:
+  # Needs INTERVIEW_CV_KEY (a Fernet key) and the candidate's separate consent.
   store_raw_cv: false
+
+candidate:                  # what the candidate may see
+  show_scores: false
+  show_skill: true
+  show_feedback: false
+
+uploads:
+  max_mb: 5
+  max_characters: 60000
 
 paths:
   taxonomy: data/taxonomy.yaml
   question_bank: data/question_bank.csv
   passages: data/passages
   logs: logs
+  database: data/app.db
+  raw_cvs: data/raw_cvs

@@ -88,7 +88,10 @@ def test_time_limits(services):
     session.next_question()
     clock.now += 181
     assert session.submit_answer("x").late
+    clock.now += 5000  # waiting for the system is not the candidate's time
+    assert session.next_question() is not None
     clock.now += 1800
+    session.submit_answer("y")
     assert session.next_question() is None and session.ended == "time_limit"
     with pytest.raises(RuntimeError):
         session.submit_answer("too late")
