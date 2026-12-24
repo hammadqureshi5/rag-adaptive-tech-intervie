@@ -6,6 +6,7 @@ import { Toaster } from "sonner";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { setToken, type InterviewDetail, type InterviewSummary, type Job } from "@/api/recruiter";
 import { makeQueryClient } from "@/App";
+import { ErrorBoundary } from "@/components/ErrorBoundary";
 import { assessedSkills, candidateName, compareRows, percent, skillPath } from "@/lib/report";
 import RecruiterApp from "@/pages/recruiter/RecruiterApp";
 import interviewJson from "./fixtures/interview.json";
@@ -203,6 +204,18 @@ describe("candidate dashboard", () => {
     const table = within(await screen.findByRole("region", { name: "Side by side" }));
     expect(table.getByRole("link", { name: "Candidate FFFF00" })).toBeVisible();
     expect(within(table.getByRole("row", { name: new RegExp(`^${report.skills[0]!.display} `) })).getByText("Not assessed")).toBeVisible();
+  });
+});
+
+describe("when the interface breaks", () => {
+  it("shows a way back instead of a blank page", () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    const Broken = () => {
+      throw new Error("boom");
+    };
+    render(<ErrorBoundary><Broken /></ErrorBoundary>);
+    expect(screen.getByRole("heading", { name: "This page stopped working" })).toBeVisible();
+    expect(screen.queryByText(/boom/)).toBeNull();
   });
 });
 

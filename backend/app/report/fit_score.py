@@ -9,6 +9,9 @@ def evidence_only(p_final: float, p0: float, n: int, alpha: float) -> float | No
 
     This is the recency-weighted mean of the answer scores, so the value of P0
     (set by the CV claim) cancels out. None when nothing was asked.
+
+    The claim still matters indirectly: it sets the starting tier, and harder questions
+    earn lower scores. For the same person this estimate FALLS as the claim rises.
     """
     if n == 0:
         return None

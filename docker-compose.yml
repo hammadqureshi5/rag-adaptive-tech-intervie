@@ -1,0 +1,23 @@
+# UNTESTED: written on a machine without Docker. The supported way to run is run.ps1.
+# Needs INTERVIEW_ADMIN_PASSWORD in .env. Open http://localhost:8080
+services:
+  api:
+    build: {context: ., dockerfile: backend/Dockerfile}
+    environment:
+      INTERVIEW_ADMIN_PASSWORD: ${INTERVIEW_ADMIN_PASSWORD:?set it in .env}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      INTERVIEW_CV_KEY: ${INTERVIEW_CV_KEY:-}
+      CVI_LLM__OLLAMA_URL: http://host.docker.internal:11434
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    volumes:
+      - ./config:/srv/config
+      - ./data:/srv/data
+      - ./logs:/srv/logs
+      - ./backend/eval/results:/srv/backend/eval/results
+      - models:/root/.cache/huggingface
+  web:
+    build: {context: frontend}
+    depends_on: [api]
+    ports: ["127.0.0.1:8080:80"]
+volumes:
+  models:

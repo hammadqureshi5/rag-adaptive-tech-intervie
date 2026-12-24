@@ -43,6 +43,7 @@ def build_report(session_id: str, title: str, seniority: str, states: list[Skill
         calibrated=calibrated, stop_reason=stop_reason, skills=skills)
     if log:
         log.emit("report_numbers", **{**numbers, "skills": [s.model_dump() for s in skills]})
+    # Feedback follows the answers themselves: P can be low after one good answer to a missing skill.
     weak = [state for state, s in zip(states, skills)
             if s.weight > 0 and s.questions and s.evidence_estimate < cfg.report.weak_skill_threshold]
     feedback, source = write_feedback(weak, retriever, llm, log)

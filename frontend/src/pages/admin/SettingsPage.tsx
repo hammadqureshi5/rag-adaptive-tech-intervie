@@ -31,7 +31,7 @@ const GROUPS: { title: string; fields: Spec[] }[] = [
     { path: "generation.mode", label: "Where questions come from", type: "choice", options: [["hybrid", "Bank first, then generated"], ["bank_only", "Bank only"], ["generate_only", "Always generated, with passages"], ["generate_no_retrieval", "Always generated, no passages"]] },
     { path: "generation.theta", label: "Use a bank question at a match of (θ)", type: "number", step: 0.01 },
     { path: "scoring.covered_threshold", label: "Key point counts as covered at", help: "Only changes what is shown, not the score.", type: "number", step: 0.05 },
-    { path: "report.headline_estimate", label: "Headline fit score", type: "choice", options: [["evidence_only", "Answers only"], ["p_t", "Final P (starts from the CV)"]] },
+    { path: "report.headline_estimate", label: "Headline fit score", type: "choice", options: [["p_t", "Final P (starts from the CV)"], ["evidence_only", "Answers only"]] },
   ] },
   { title: "AI model", fields: [
     { path: "llm.provider", label: "Provider", type: "choice", options: [["mock", "Mock (testing only)"], ["ollama", "Ollama on this computer"], ["anthropic", "Claude API"]] },

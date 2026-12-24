@@ -66,7 +66,9 @@ adaptive:
   session_time_limit_s: 1800
 
 report:
-  headline_estimate: evidence_only   # evidence_only | p_t
+  # p_t: the paper's formula. evidence_only removes the CV-based start, but then penalises
+  # candidates whose claims earned them harder questions (see docs/PAPER_MAPPING.md).
+  headline_estimate: p_t             # p_t | evidence_only
   min_answers_for_verdict: 2
   weak_skill_threshold: 0.5
   required_level: {intern: 0.35, junior: 0.35, mid: 0.50, senior: 0.70, lead: 0.70}

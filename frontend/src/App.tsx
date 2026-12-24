@@ -4,8 +4,10 @@ import { lazy, Suspense, useState } from "react";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router";
 import { Toaster } from "sonner";
 import { ApiError } from "@/api/client";
+import { ErrorBoundary } from "@/components/ErrorBoundary";
 import { Shell } from "@/components/Shell";
 import { StatusMessage } from "@/components/StatusMessage";
+import { Card, Skeleton } from "@/components/ui/primitives";
 import { ApplyPage } from "@/pages/candidate/ApplyPage";
 import { InterviewPage } from "@/pages/candidate/InterviewPage";
 
@@ -27,16 +29,23 @@ export function makeQueryClient() {
   });
 }
 
+const Loading = () => (
+  <Shell title="Interviews">
+    <Card aria-busy="true" aria-label="Loading"><Skeleton className="h-8 w-1/2" /><Skeleton className="mt-6 h-48" /></Card>
+  </Shell>
+);
+
 export function App() {
   const [client] = useState(makeQueryClient);
   return (
     <QueryClientProvider client={client}>
+      <ErrorBoundary>
       <BrowserRouter>
         <Routes>
           <Route path="/apply/:link" element={<ApplyPage />} />
           <Route path="/interview/:token" element={<InterviewPage />} />
           <Route path="/" element={<Navigate to="/recruiter" replace />} />
-          <Route path="/recruiter/*" element={<Suspense fallback={null}><RecruiterApp /></Suspense>} />
+          <Route path="/recruiter/*" element={<Suspense fallback={<Loading />}><RecruiterApp /></Suspense>} />
           <Route
             path="*"
             element={
@@ -49,6 +58,7 @@ export function App() {
           />
         </Routes>
       </BrowserRouter>
+      </ErrorBoundary>
       <Toaster position="top-center" toastOptions={{ className: "!bg-card !text-foreground !border-border !font-sans" }} />
     </QueryClientProvider>
   );

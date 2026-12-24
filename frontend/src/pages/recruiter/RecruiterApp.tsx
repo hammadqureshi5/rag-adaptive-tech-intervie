@@ -5,6 +5,7 @@ import { Link, NavLink, Route, Routes } from "react-router";
 import { ApiError } from "@/api/client";
 import { recruiterApi, setToken, useSignedIn } from "@/api/recruiter";
 import { Shell, ThemeToggle } from "@/components/Shell";
+import { SkipLink } from "@/components/SkipLink";
 import { StatusMessage } from "@/components/StatusMessage";
 import { Button } from "@/components/ui/button";
 import { Card, Input } from "@/components/ui/primitives";
@@ -38,6 +39,7 @@ export default function RecruiterApp() {
   if (!signedIn) return <SignIn />;
   return (
     <div className="min-h-dvh">
+      <SkipLink />
       <header className="border-b bg-card">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-2 px-4 lg:h-14 lg:flex-nowrap">
           <nav aria-label="Main" className="relative order-last -mx-4 flex w-screen overflow-x-auto px-2 lg:order-none lg:mx-0 lg:mr-auto lg:w-auto lg:px-0">
@@ -53,7 +55,7 @@ export default function RecruiterApp() {
           <Button variant="ghost" size="sm" onClick={() => setToken(null)}><LogOut aria-hidden /> Sign out</Button>
         </div>
       </header>
-      <main className="mx-auto max-w-6xl px-4 py-8">
+      <main id="main" tabIndex={-1} className="mx-auto max-w-6xl px-4 py-8">
         <Routes>
           <Route index element={<JobsPage />} />
           <Route path="jobs/new" element={<NewJobPage />} />

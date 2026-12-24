@@ -86,15 +86,16 @@ def report_pdf(report: Report, answers: list[AnswerRecord], label: str) -> bytes
 
     names = {s.key: s.display for s in report.skills}
     number = lambda v: "-" if v is None else f"{v:.2f}"
+    other_label, other = (("Fit from the answers only", report.fit_score_evidence_only) if report.fit_estimate == "p_t"
+                          else ("Fit including the CV-based start", report.fit_score_p_t))
     fit = "-" if report.fit_score is None else f"{report.fit_score:.0f} / 100"
     story = [p(report.title, title), p(f"{label}   |   {report.seniority} level   |   {len(answers)} questions answered", small),
              Spacer(1, 5 * mm), p(f"Job fit: {fit}", ParagraphStyle("fit", parent=title, textColor=green)),
              p(f"Covers {report.jd_weight_coverage:.0%} of the job's weighted skills. "
-               f"Fit with the CV-based starting estimate included: "
-               f"{'-' if report.fit_score_p_t is None else f'{report.fit_score_p_t:.0f}'} / 100.", small)]
+               f"{other_label}: {'-' if other is None else f'{other:.0f}'} / 100.", small)]
     if not report.calibrated:
         story.append(p(UNCALIBRATED, small))
-    rows = [[p(t, head) for t in ("Skill", "Need", "Questions", "Evidence", "P (final)", "Claimed", "Shown", "Verdict")]]
+    rows = [[p(t, head) for t in ("Skill", "Need", "Questions", "Answers only", "P (final)", "Claimed", "Shown", "Verdict")]]
     rows += [[p(s.display), p(s.requirement), p(s.questions), p(number(s.evidence_estimate)), p(number(s.p_final)),
               p(s.claimed_level or "-"), p(s.demonstrated_level or "-"), p(VERDICTS[s.verdict])]
              for s in report.skills if s.weight > 0 or s.questions]

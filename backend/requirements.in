@@ -1,5 +1,4 @@
-# Direct dependencies. requirements.lock.txt records the exact versions tested.
-# PyTorch is installed first from the CPU index by setup.ps1.
+# Direct dependencies, for upgrading. Normal setup installs the exact versions in requirements.lock.txt.
 pydantic>=2.7,<3
 pydantic-settings>=2.3
 sqlmodel>=0.0.22

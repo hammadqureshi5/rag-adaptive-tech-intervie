@@ -63,7 +63,7 @@ def test_feedback_text_cannot_change_numbers(services):
     assert changed.model_dump(exclude={"feedback", "feedback_source"}) == good.model_dump(exclude={"feedback", "feedback_source"})
 
 
-def test_cv_claim_does_not_move_the_headline_score(services):
+def test_headline_is_p_t_and_both_estimates_are_reported(services):
     def fit(level):
         cv = AnonymisedText(f"Skills\n- Python: {level}, 5 years.\n- SQL: {level}, 5 years.")
         clock = SimulatedClock()
@@ -72,8 +72,10 @@ def test_cv_claim_does_not_move_the_headline_score(services):
         return play(session, "")
 
     low, high = fit("beginner"), fit("advanced")
-    assert low.fit_score == high.fit_score == 0.0
-    assert high.fit_score_p_t > low.fit_score_p_t  # the original formula does reward the claim
+    for report in (low, high):
+        assert report.fit_estimate == "p_t" and report.fit_score == report.fit_score_p_t
+        assert report.fit_score_evidence_only == 0.0  # blank answers
+    assert high.fit_score > low.fit_score  # P starts from the claim, so it still shows after few answers
 
 
 def test_repeated_next_question_returns_the_same_one(services):

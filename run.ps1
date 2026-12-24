@@ -14,6 +14,16 @@ $Python = Join-Path $Root '.venv\python.exe'                                    
 if (-not (Test-Path $Python)) { $Python = Join-Path $Root '.venv\Scripts\python.exe' }  # venv layout
 $env:PYTHONUTF8 = '1'
 
+# Optional .env file: NAME=value lines. Variables already set in the terminal win.
+$EnvFile = Join-Path $Root '.env'
+if (Test-Path $EnvFile) {
+    foreach ($Line in Get-Content $EnvFile) {
+        if ($Line -match '^\s*([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*?)\s*$' -and $Matches[2] -and -not (Test-Path "env:$($Matches[1])")) {
+            Set-Item "env:$($Matches[1])" $Matches[2].Trim('"', "'")
+        }
+    }
+}
+
 function Assert-Success { if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE } }
 
 if ($Task -ne 'setup' -and -not (Test-Path $Python)) { throw 'Run .\run.ps1 setup first.' }
@@ -34,9 +44,7 @@ try {
                 $Python = Join-Path $Root '.venv\python.exe'
                 if (-not (Test-Path $Python)) { $Python = Join-Path $Root '.venv\Scripts\python.exe' }
             }
-            & $Python -m pip install torch --index-url https://download.pytorch.org/whl/cpu; Assert-Success
-            & $Python -m pip install -r requirements.in; Assert-Success
-            & $Python -m spacy download en_core_web_sm; Assert-Success
+            & $Python -m pip install -r requirements.lock.txt; Assert-Success
             Push-Location (Join-Path $Root 'frontend'); try { & npm.cmd ci; Assert-Success } finally { Pop-Location }
         }
         'demo' { & $Python -m app.cli demo @Rest; Assert-Success }

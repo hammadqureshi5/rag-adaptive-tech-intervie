@@ -1,5 +1,6 @@
 import { Moon, Sun } from "lucide-react";
 import { useState, type ReactNode } from "react";
+import { SkipLink } from "@/components/SkipLink";
 import { Button } from "@/components/ui/button";
 
 export function ThemeToggle() {
@@ -23,6 +24,7 @@ export function ThemeToggle() {
 export function Shell({ title, actions, children }: { title?: string; actions?: ReactNode; children: ReactNode }) {
   return (
     <div className="flex min-h-dvh flex-col">
+      <SkipLink />
       <header className="border-b bg-card">
         <div className="mx-auto flex h-14 max-w-3xl items-center gap-2 px-4">
           <p className="min-w-0 flex-1 truncate font-medium">{title ?? "Technical interview"}</p>
@@ -30,7 +32,7 @@ export function Shell({ title, actions, children }: { title?: string; actions?: 
           <ThemeToggle />
         </div>
       </header>
-      <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-8 sm:py-12">{children}</main>
+      <main id="main" tabIndex={-1} className="mx-auto w-full max-w-3xl flex-1 px-4 py-8 sm:py-12">{children}</main>
     </div>
   );
 }

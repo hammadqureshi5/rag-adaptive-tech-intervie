@@ -80,7 +80,7 @@ def run_demo(services: Services, name: str, out=print):
     report = session.report()
     out(f"\nReport: stopped because {report.stop_reason}"
         + ("" if report.calibrated else "   [UNCALIBRATED: raw similarity, not an expert scale]"))
-    out(f"   Job fit {report.fit_score:.1f}/100 ({report.fit_estimate})   with P_t: {report.fit_score_p_t:.1f}   "
+    out(f"   Job fit {report.fit_score:.1f}/100 ({report.fit_estimate})   answers only: {report.fit_score_evidence_only:.1f}   "
         f"JD weight assessed: {report.jd_weight_coverage:.0%}")
     out(f"   {'skill':<18}{'n':<4}{'mean':<7}{'evidence':<10}{'P_t':<7}{'claimed':<14}{'shown':<14}verdict")
     for s in report.skills:

@@ -83,7 +83,7 @@ export function InterviewDashboard({ detail }: { detail: InterviewDetail }) {
             {report && <Fact label="Job skills covered" help="Share of the job's weighted skills that got at least one question. Fit is based only on these.">{percent(report.jd_weight_coverage)}%</Fact>}
             {report && (
               <Fact label={report.fit_estimate === "evidence_only" ? "Fit including CV claims" : "Fit from answers only"}
-                    help="The CV sets each skill's starting estimate. One version keeps that influence and the other removes it.">
+                    help="The CV sets where each skill starts. The final estimate (P) keeps some of that. Answers only removes it, but does not allow for candidates who claimed more and so got harder questions.">
                 {otherFit === null ? "–" : Math.round(otherFit)}
               </Fact>
             )}
