@@ -109,6 +109,8 @@ Results from made-up data are marked and must not be reported.
 | Problem | What to do |
 |---|---|
 | "running scripts is disabled" | Use the full `powershell -ExecutionPolicy Bypass -File run.ps1 ...` form |
+| Setup says the folder's path is too long | Move the project to a shorter path, such as `C:\interview` |
+| Setup was interrupted | Run it again. It repairs a half-finished installation |
 | Conda asks you to accept terms of service | Setup uses conda-forge, which does not need this. Run `run.ps1 setup` again rather than creating the environment by hand |
 | "Port 5173 is already in use" | Another copy is running. Close its window |
 | The sign-in password is not accepted | Check `.env`. Without a password there, a new one is printed at every start |

@@ -32,6 +32,19 @@ Push-Location (Join-Path $Root 'backend')
 try {
     switch ($Task) {
         'setup' {
+            # Installed packages add up to 180 characters, and Windows stops at 260 by default.
+            $LongPaths = (Get-ItemProperty 'HKLM:\SYSTEM\CurrentControlSet\Control\FileSystem').LongPathsEnabled
+            if ($Root.Length -gt 60 -and $LongPaths -ne 1) {
+                throw "This folder's path is too long for Windows ($($Root.Length) characters, the limit is 60). Move the project somewhere shorter, such as C:\interview, and run setup again."
+            }
+            if (Test-Path $Python) {
+                # An interrupted setup can leave a half-written environment that still has python.exe.
+                & cmd.exe /c "`"$Python`" -c `"import ctypes, ssl, sqlite3, pip`" >nul 2>&1"
+                if ($LASTEXITCODE -ne 0) {
+                    Write-Host 'The Python environment is incomplete, so it will be rebuilt.'
+                    Remove-Item -Recurse -Force (Join-Path $Root '.venv')
+                }
+            }
             if (-not (Test-Path $Python)) {
                 $conda = (Get-Command conda -ErrorAction SilentlyContinue).Source
                 if (-not $conda) { $conda = Join-Path $env:USERPROFILE 'miniconda3\Scripts\conda.exe' }
