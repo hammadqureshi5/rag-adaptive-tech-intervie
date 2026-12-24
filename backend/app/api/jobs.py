@@ -1,10 +1,10 @@
 """Recruiter endpoints: jobs, their candidates, reports, logs and replay."""
 from __future__ import annotations
 
-from typing import Any
+from typing import Any, Literal
 
 from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, UploadFile
-from fastapi.responses import PlainTextResponse
+from fastapi.responses import PlainTextResponse, Response
 from pydantic import BaseModel, Field
 from sqlmodel import delete, func, select
 
@@ -14,8 +14,9 @@ from app.api.uploads import read_upload
 from app.core.db import GeneratedRow, InterviewRow, Job, SurveyRow
 from app.core.logging import read_events
 from app.ingest.cv_parser import CVParseError, parse_cv
-from app.models.schemas import JDProfile, JDSkill, Seniority
+from app.models.schemas import AnswerRecord, JDProfile, JDSkill, Report, Seniority
 from app.replay import ReplayError, ReplayResult, replay
+from app.report.export import answers_csv, report_pdf, skills_csv
 
 router = APIRouter(prefix="/api", tags=["recruiter"], dependencies=[Depends(require_admin)])
 
@@ -141,15 +142,22 @@ def list_interviews(job_id: str, rt: RuntimeDep) -> list[dict[str, Any]]:
     return [_summary(r) for r in rows]
 
 
+def _answers(row: InterviewRow) -> list[dict[str, Any]]:
+    """All answers in the order they were given."""
+    snapshot = row.snapshot or {}
+    order = {q["id"]: n for n, q in enumerate(snapshot.get("asked", []))}
+    return sorted((a for s in snapshot.get("states", []) for a in s["answers"]), key=lambda a: order[a["question"]["id"]])
+
+
 @router.get("/interviews/{session_id}")
 def get_interview(session_id: str, rt: RuntimeDep) -> dict[str, Any]:
     """Everything the dashboard needs: plan, per-skill answers with key-point scores, report."""
     row = _row(rt, session_id)
     snapshot = row.snapshot or {}
-    order = {q["id"]: n for n, q in enumerate(snapshot.get("asked", []), start=1)}
-    transcript = sorted(({"number": order[a["question"]["id"]], **a}
-                         for s in snapshot.get("states", []) for a in s["answers"]), key=lambda a: a["number"])
-    return {**_summary(row), "redactions": row.redactions, "plan": snapshot.get("plan"),
+    transcript = [{"number": n, **a} for n, a in enumerate(_answers(row), start=1)]
+    with rt.db() as db:
+        title = db.get(Job, row.job_id).title
+    return {**_summary(row), "job_title": title, "seniority": row.jd["seniority"], "redactions": row.redactions, "plan": snapshot.get("plan"),
             "active_s": snapshot.get("active_s"), "transcript": transcript, "report": row.report,
             "settings": row.settings, "knowledge": row.knowledge}
 
@@ -175,6 +183,22 @@ def get_log(session_id: str, rt: RuntimeDep) -> str:
     _row(rt, session_id)
     path = rt.log_path(session_id)
     return path.read_text("utf-8") if path.exists() else ""
+
+
+@router.get("/interviews/{session_id}/export", response_class=Response)
+def export_interview(session_id: str, rt: RuntimeDep, kind: Literal["pdf", "skills", "answers"]) -> Response:
+    """kind=pdf is the full report; 'skills' and 'answers' are CSV tables."""
+    row = _row(rt, session_id)
+    if row.report is None:
+        raise HTTPException(409, "The report is not ready yet.")
+    report = Report.model_validate(row.report)
+    answers = [AnswerRecord.model_validate(a) for a in _answers(row)]
+    if kind == "pdf":
+        content, media, name = report_pdf(report, answers, f"Candidate {row.id[:6].upper()}"), "application/pdf", f"{row.id}.pdf"
+    else:
+        content = skills_csv(report) if kind == "skills" else answers_csv(report, answers)
+        media, name = "text/csv; charset=utf-8", f"{row.id}-{kind}.csv"
+    return Response(content, media_type=media, headers={"Content-Disposition": f'attachment; filename="{name}"'})
 
 
 @router.post("/interviews/{session_id}/replay", response_model=ReplayResult)

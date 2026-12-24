@@ -20,6 +20,13 @@
   --destructive: #a8321f;
   --destructive-foreground: #ffffff;
   --ring: #2f7a68;
+  --success: #17603a;
+  /* Chart series, checked for colour-blind separation on the card surface. */
+  --chart-1: #0b8467;
+  --chart-2: #c65a11;
+  --chart-3: #4f63d2;
+  --chart-neutral: #868f89;
+  --chart-grid: #e4e3da;
 }
 
 .dark {
@@ -40,6 +47,12 @@
   --destructive: #f0927f;
   --destructive-foreground: #2b0b05;
   --ring: #83cdb7;
+  --success: #8bd6a4;
+  --chart-1: #2a9a80;
+  --chart-2: #d2712f;
+  --chart-3: #7a80e6;
+  --chart-neutral: #85928b;
+  --chart-grid: #2f3a35;
 }
 
 @theme inline {
@@ -59,6 +72,11 @@
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
   --color-ring: var(--ring);
+  --color-success: var(--success);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-neutral: var(--chart-neutral);
   --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
 }

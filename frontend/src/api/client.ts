@@ -11,13 +11,23 @@ export class ApiError extends Error {
 const OFFLINE = "The server could not be reached. Check your connection and try again.";
 const GENERIC = "Something went wrong. Please try again.";
 
-export async function request<T>(path: string, init: RequestInit & { json?: unknown } = {}): Promise<T> {
+type Options = RequestInit & { json?: unknown };
+
+export async function request<T>(path: string, init: Options = {}): Promise<T> {
+  const response = await send(path, init);
+  return (response.status === 204 ? undefined : await response.json()) as T;
+}
+
+export async function send(path: string, init: Options = {}): Promise<Response> {
   const { json, ...options } = init;
   let response: Response;
   try {
     response = await fetch(`/api${path}`, {
       ...options,
-      ...(json !== undefined && { body: JSON.stringify(json), headers: { "Content-Type": "application/json" } }),
+      ...(json !== undefined && {
+        body: JSON.stringify(json),
+        headers: { ...options.headers, "Content-Type": "application/json" },
+      }),
     });
   } catch {
     throw new ApiError(OFFLINE, 0);
@@ -28,5 +38,5 @@ export async function request<T>(path: string, init: RequestInit & { json?: unkn
     const message = typeof body?.detail === "string" ? body.detail : response.status >= 502 ? OFFLINE : GENERIC;
     throw new ApiError(message, response.status);
   }
-  return (response.status === 204 ? undefined : await response.json()) as T;
+  return response;
 }

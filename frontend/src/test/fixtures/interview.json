@@ -1,0 +1,1586 @@
+{
+ "id": "b02527055669",
+ "job_id": "e37c71f2726a",
+ "status": "completed",
+ "step": "completed",
+ "error": null,
+ "fit_score": 56.718957599999996,
+ "answered": 10,
+ "created_at": "2026-12-24T10:19:56.242031Z",
+ "started_at": "2026-12-24T10:19:56.497634Z",
+ "completed_at": "2026-12-24T10:19:57.422037Z",
+ "job_title": "Mid-level Frontend Engineer",
+ "seniority": "mid",
+ "redactions": {
+  "EMAIL": 1,
+  "URL": 1,
+  "ADDRESS": 1,
+  "PHONE": 1,
+  "NAME": 1
+ },
+ "plan": {
+  "seniority": "mid",
+  "total_budget": 10,
+  "skills": [
+   {
+    "key": "react",
+    "display": "React",
+    "known": true,
+    "status": "matched",
+    "requirement": "required",
+    "weight": 1.0,
+    "claimed_level": "advanced",
+    "cv_evidence": "React: advanced, 4 years. Led the rebuild of a booking interface with hooks and context.",
+    "jd_context": "React for building interactive dashboard views",
+    "budget": 2,
+    "start_tier": 2,
+    "p0": 0.5
+   },
+   {
+    "key": "typescript",
+    "display": "TypeScript",
+    "known": true,
+    "status": "matched",
+    "requirement": "required",
+    "weight": 1.0,
+    "claimed_level": "intermediate",
+    "cv_evidence": "TypeScript: intermediate, 3 years. Migrated a JavaScript codebase step by step.",
+    "jd_context": "TypeScript across the whole frontend codebase",
+    "budget": 2,
+    "start_tier": 2,
+    "p0": 0.5
+   },
+   {
+    "key": "css",
+    "display": "CSS",
+    "known": true,
+    "status": "matched",
+    "requirement": "required",
+    "weight": 1.0,
+    "claimed_level": "advanced",
+    "cv_evidence": "CSS: advanced, 4 years. Built a responsive component library with grid and flexbox.",
+    "jd_context": "CSS for responsive layouts on phones and desktops",
+    "budget": 2,
+    "start_tier": 2,
+    "p0": 0.5
+   },
+   {
+    "key": "rest_api",
+    "display": "REST API",
+    "known": true,
+    "status": "missing",
+    "requirement": "required",
+    "weight": 1.0,
+    "claimed_level": null,
+    "cv_evidence": "",
+    "jd_context": "REST API integration with the reporting backend",
+    "budget": 2,
+    "start_tier": 1,
+    "p0": 0.25
+   },
+   {
+    "key": "unit_testing",
+    "display": "Unit Testing",
+    "known": true,
+    "status": "matched",
+    "requirement": "preferred",
+    "weight": 0.5,
+    "claimed_level": "beginner",
+    "cv_evidence": "Unit Testing: beginner. Added component tests to the booking interface.",
+    "jd_context": "Unit Testing of components and hooks",
+    "budget": 1,
+    "start_tier": 1,
+    "p0": 0.25
+   },
+   {
+    "key": "docker",
+    "display": "Docker",
+    "known": true,
+    "status": "missing",
+    "requirement": "preferred",
+    "weight": 0.5,
+    "claimed_level": null,
+    "cv_evidence": "",
+    "jd_context": "Docker for local development environments",
+    "budget": 1,
+    "start_tier": 1,
+    "p0": 0.25
+   },
+   {
+    "key": "javascript",
+    "display": "JavaScript",
+    "known": true,
+    "status": "cv_only",
+    "requirement": "none",
+    "weight": 0.0,
+    "claimed_level": null,
+    "cv_evidence": "TypeScript: intermediate, 3 years. Migrated a JavaScript codebase step by step.",
+    "jd_context": "",
+    "budget": 0,
+    "start_tier": 2,
+    "p0": 0.5
+   },
+   {
+    "key": "nodejs",
+    "display": "Node.js",
+    "known": true,
+    "status": "cv_only",
+    "requirement": "none",
+    "weight": 0.0,
+    "claimed_level": "intermediate",
+    "cv_evidence": "Node.js: intermediate, 2 years. Wrote a small backend that serves the booking interface.",
+    "jd_context": "",
+    "budget": 0,
+    "start_tier": 2,
+    "p0": 0.5
+   }
+  ]
+ },
+ "active_s": 0.28353309631347656,
+ "transcript": [
+  {
+   "number": 1,
+   "question": {
+    "id": "b02527055669-g1",
+    "text": "[React] Describe how you would apply state and rendering in react. (variant 1)",
+    "skill": "react",
+    "tier": 2,
+    "bloom_level": "apply",
+    "source": "generated",
+    "reference_answers": [
+     "A React component describes the interface as a function of its props and state. Changing state through its setter schedules a new render, whereas mutating the state object directly does not. Props are passed from parent to child and must be treated as read-only. Keys help React match list items between renders, so they should be stable and unique rather than array indexes when the order can change."
+    ],
+    "key_points": [
+     {
+      "text": "A React component describes the interface as a function of its props and state.",
+      "weight": 1.0,
+      "source_passage_ids": [
+       "react--state-rendering#1"
+      ]
+     },
+     {
+      "text": "Changing state through its setter schedules a new render, whereas mutating the state object directly does not.",
+      "weight": 1.0,
+      "source_passage_ids": [
+       "react--state-rendering#1"
+      ]
+     },
+     {
+      "text": "Props are passed from parent to child and must be treated as read-only.",
+      "weight": 1.0,
+      "source_passage_ids": [
+       "react--state-rendering#1"
+      ]
+     },
+     {
+      "text": "Keys help React match list items between renders, so they should be stable and unique rather than array indexes when the order can change.",
+      "weight": 1.0,
+      "source_passage_ids": [
+       "react--state-rendering#1"
+      ]
+     }
+    ],
+    "passages": [
+     {
+      "id": "react--state-rendering#1",
+      "text": "A React component describes the interface as a function of its props and state. Changing state through its setter schedules a new render, whereas mutating the state object directly does not. Props are passed from parent to child and must be treated as read-only. Keys help React match list items between renders, so they should be stable and unique rather than array indexes when the order can change. When two components need the same data, the state is lifted to their closest common parent. Values that can be computed from existing props or state should not be stored as separate state.",
+      "skill": "react",
+      "source": "react--state-rendering.md",
+      "title": "State and rendering in React",
+      "tier": 1
+     },
+     {
+      "id": "react--effects-performance#1",
+      "text": "An effect synchronises a component with something outside React, such as a subscription or a timer. The dependency array must list every reactive value the effect uses, otherwise it can read stale values. A cleanup function runs before the effect repeats and when the component unmounts. Memoisation with memo, useMemo and useCallback avoids repeated work, but it adds complexity and should follow profiling. Context updates re-render every component that reads the context, so splitting contexts limits the impact. Long lists can be virtualised so that only the visible rows are rendered. Race conditions in data fetching are avoided by ignoring or aborting outdated requests.",
+      "skill": "react",
+      "source": "react--effects-performance.md",
+      "title": "Effects and performance in React",
+      "tier": 3
+     }
+    ],
+    "provenance": {
+     "mode": "hybrid",
+     "prompt_hash": "f2fea6041ae3b06bd5dc08331ea0d4d536689dea53ab1eacf2d02c81e2e7b62e",
+     "model": "mock",
+     "repaired": false,
+     "passage_ids": [
+      "react--effects-performance#1",
+      "react--state-rendering#1"
+     ],
+     "unknown_citations": [],
+     "llm_weights": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    }
+   },
+   "answer": "A React component describes the interface as a function of its props and state. Changing state through its setter schedules a new render, whereas mutating the state object directly does not. Props are passed from parent to child and must be treated as read-only",
+   "result": {
+    "raw": 0.7711288426071405,
+    "score": 0.7711288426071405,
+    "calibrated": false,
+    "key_points": [
+     {
+      "text": "A React component describes the interface as a function of its props and state.",
+      "weight": 1.0,
+      "similarity": 1.0,
+      "covered": true,
+      "best_unit": "A React component describes the interface as a function of its props and state."
+     },
+     {
+      "text": "Changing state through its setter schedules a new render, whereas mutating the state object directly does not.",
+      "weight": 1.0,
+      "similarity": 1.0,
+      "covered": true,
+      "best_unit": "Changing state through its setter schedules a new render, whereas mutating the state object directly does not."
+     },
+     {
+      "text": "Props are passed from parent to child and must be treated as read-only.",
+      "weight": 1.0,
+      "similarity": 0.9999999403953552,
+      "covered": true,
+      "best_unit": "Props are passed from parent to child and must be treated as read-only"
+     },
+     {
+      "text": "Keys help React match list items between renders, so they should be stable and unique rather than array indexes when the order can change.",
+      "weight": 1.0,
+      "similarity": 0.08451543003320694,
+      "covered": false,
+      "best_unit": "A React component describes the interface as a function of its props and state."
+     }
+    ]
+   },
+   "p_before": 0.5,
+   "p_after": 0.608451537,
+   "tier_before": 2,
+   "tier_after": 2,
+   "elapsed_s": 0.01869940757751465,
+   "late": false
+  },
+  {
+   "number": 2,
+   "question": {
+    "id": "b02527055669-g2",
+    "text": "[TypeScript] Describe how you would apply the typescript type system. (variant 1)",
+    "skill": "typescript",
+    "tier": 2,
+    "bloom_level": "apply",
+    "source": "generated",
+    "reference_answers": [
+     "TypeScript adds static types to JavaScript, and the types are erased when the code is compiled. The type system is structural, so compatibility depends on the shape of a value and not on its declared name. A union type says that a value may be one of several types, and narrowing uses checks such as typeof to find out which one it is. A discriminated union has a shared literal field that lets the compiler check that every case is handled."
+    ],
+    "key_points": [
+     {
+      "text": "TypeScript adds static types to JavaScript, and the types are erased when the code is compiled.",
+      "weight": 1.0,
+      "source_passage_ids": [
+       "typescript--type-system#1"
+      ]
+     },
+     {
+      "text": "The type system is structural, so compatibility depends on the shape of a value and not on its declared name.",
+      "weight": 1.0,
+      "source_passage_ids": [
+       "typescript--type-system#1"
+      ]
+     },
+     {
+      "text": "A union type says that a value may be one of several types, and narrowing uses checks such as typeof to find out which one it is.",
+      "weight": 1.0,
+      "source_passage_ids": [
+       "typescript--type-system#1"
+      ]
+     },
+     {
+      "text": "A discriminated union has a shared literal field that lets the compiler check that every case is handled.",
+      "weight": 1.0,
+      "source_passage_ids": [
+       "typescript--type-system#1"
+      ]
+     }
+    ],
+    "passages": [
+     {
+      "id": "typescript--type-system#1",
+      "text": "TypeScript adds static types to JavaScript, and the types are erased when the code is compiled. The type system is structural, so compatibility depends on the shape of a value and not on its declared name. A union type says that a value may be one of several types, and narrowing uses checks such as typeof to find out which one it is. A discriminated union has a shared literal field that lets the compiler check that every case is handled. The unknown type is safer than any because it must be narrowed before use. Generics let a function or component work with many types while keeping the relationship between input and output. Since types do not exist at runtime, data from an API still needs validation.",
+      "skill": "typescript",
+      "source": "typescript--type-system.md",
+      "title": "The TypeScript type system",
+      "tier": null
+     }
+    ],
+    "provenance": {
+     "mode": "hybrid",
+     "prompt_hash": "4779ff621f7c087b70809456752e23384ae9e8b0c9b58b77e36bf4da574a66ee",
+     "model": "mock",
+     "repaired": false,
+     "passage_ids": [
+      "typescript--type-system#1"
+     ],
+     "unknown_citations": [],
+     "llm_weights": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    }
+   },
+   "answer": "The type system is structural, so compatibility depends on the shape of a value and not on its declared name. A union type says that a value may be one of several types, and narrowing uses checks such as typeof to find out which one it is",
+   "result": {
+    "raw": 0.5888336356729269,
+    "score": 0.5888336356729269,
+    "calibrated": false,
+    "key_points": [
+     {
+      "text": "TypeScript adds static types to JavaScript, and the types are erased when the code is compiled.",
+      "weight": 1.0,
+      "similarity": 0.2842676341533661,
+      "covered": false,
+      "best_unit": "A union type says that a value may be one of several types, and narrowing uses checks such as typeof to find out which one it is"
+     },
+     {
+      "text": "The type system is structural, so compatibility depends on the shape of a value and not on its declared name.",
+      "weight": 1.0,
+      "similarity": 1.0,
+      "covered": true,
+      "best_unit": "The type system is structural, so compatibility depends on the shape of a value and not on its declared name."
+     },
+     {
+      "text": "A union type says that a value may be one of several types, and narrowing uses checks such as typeof to find out which one it is.",
+      "weight": 1.0,
+      "similarity": 1.0,
+      "covered": true,
+      "best_unit": "A union type says that a value may be one of several types, and narrowing uses checks such as typeof to find out which one it is"
+     },
+     {
+      "text": "A discriminated union has a shared literal field that lets the compiler check that every case is handled.",
+      "weight": 1.0,
+      "similarity": 0.07106690853834152,
+      "covered": false,
+      "best_unit": "A union type says that a value may be one of several types, and narrowing uses checks such as typeof to find out which one it is"
+     }
+    ]
+   },
+   "p_before": 0.5,
+   "p_after": 0.5355334543,
+   "tier_before": 2,
+   "tier_after": 2,
+   "elapsed_s": 0.01769542694091797,
+   "late": false
+  },
+  {
+   "number": 3,
+   "question": {
+    "id": "b02527055669-g3",
+    "text": "[CSS] Describe how you would apply css layout and the cascade. (variant 1)",
+    "skill": "css",
+    "tier": 2,
+    "bloom_level": "apply",
+    "source": "generated",
+    "reference_answers": [
+     "The cascade decides which CSS rule applies by comparing origin and importance, then specificity, then source order. Flexbox arranges items along one axis and suits toolbars and rows of cards. Grid controls rows and columns together and suits page-level layouts. In the box model, border-box sizing includes padding and border in the declared width, which makes sizes easier to predict."
+    ],
+    "key_points": [
+     {
+      "text": "The cascade decides which CSS rule applies by comparing origin and importance, then specificity, then source order.",
+      "weight": 1.0,
+      "source_passage_ids": [
+       "css--layout#1"
+      ]
+     },
+     {
+      "text": "Flexbox arranges items along one axis and suits toolbars and rows of cards.",
+      "weight": 1.0,
+      "source_passage_ids": [
+       "css--layout#1"
+      ]
+     },
+     {
+      "text": "Grid controls rows and columns together and suits page-level layouts.",
+      "weight": 1.0,
+      "source_passage_ids": [
+       "css--layout#1"
+      ]
+     },
+     {
+      "text": "In the box model, border-box sizing includes padding and border in the declared width, which makes sizes easier to predict.",
+      "weight": 1.0,
+      "source_passage_ids": [
+       "css--layout#1"
+      ]
+     }
+    ],
+    "passages": [
+     {
+      "id": "css--layout#1",
+      "text": "The cascade decides which CSS rule applies by comparing origin and importance, then specificity, then source order. Flexbox arranges items along one axis and suits toolbars and rows of cards. Grid controls rows and columns together and suits page-level layouts. In the box model, border-box sizing includes padding and border in the declared width, which makes sizes easier to predict. Media queries adapt the layout to the viewport, and starting from the small screen keeps the base styles simple. Relative units such as rem respect the user's font size settings. Animating transform and opacity is usually smoother than animating properties that trigger layout.",
+      "skill": "css",
+      "source": "css--layout.md",
+      "title": "CSS layout and the cascade",
+      "tier": null
+     }
+    ],
+    "provenance": {
+     "mode": "hybrid",
+     "prompt_hash": "806cffce49c2bdcc5cafbc835f36ea818db9f1cee88d797aaf22fb4a44700065",
+     "model": "mock",
+     "repaired": false,
+     "passage_ids": [
+      "css--layout#1"
+     ],
+     "unknown_citations": [],
+     "llm_weights": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    }
+   },
+   "answer": "The cascade decides which CSS rule applies by comparing origin and importance, then specificity, then source order. Flexbox arranges items along one axis and suits toolbars and rows of cards. In the box model, border-box sizing includes padding and border in the declared width, which makes sizes easier to predict.",
+   "result": {
+    "raw": 0.8221687376499176,
+    "score": 0.8221687376499176,
+    "calibrated": false,
+    "key_points": [
+     {
+      "text": "The cascade decides which CSS rule applies by comparing origin and importance, then specificity, then source order.",
+      "weight": 1.0,
+      "similarity": 0.9999999403953552,
+      "covered": true,
+      "best_unit": "The cascade decides which CSS rule applies by comparing origin and importance, then specificity, then source order."
+     },
+     {
+      "text": "Flexbox arranges items along one axis and suits toolbars and rows of cards.",
+      "weight": 1.0,
+      "similarity": 0.9999998807907104,
+      "covered": true,
+      "best_unit": "Flexbox arranges items along one axis and suits toolbars and rows of cards."
+     },
+     {
+      "text": "Grid controls rows and columns together and suits page-level layouts.",
+      "weight": 1.0,
+      "similarity": 0.28867512941360474,
+      "covered": false,
+      "best_unit": "Flexbox arranges items along one axis and suits toolbars and rows of cards."
+     },
+     {
+      "text": "In the box model, border-box sizing includes padding and border in the declared width, which makes sizes easier to predict.",
+      "weight": 1.0,
+      "similarity": 1.0,
+      "covered": true,
+      "best_unit": "In the box model, border-box sizing includes padding and border in the declared width, which makes sizes easier to predict."
+     }
+    ]
+   },
+   "p_before": 0.5,
+   "p_after": 0.6288674951,
+   "tier_before": 2,
+   "tier_after": 2,
+   "elapsed_s": 0.032350778579711914,
+   "late": false
+  },
+  {
+   "number": 4,
+   "question": {
+    "id": "b02527055669-g4",
+    "text": "[REST API] Explain the main ideas of rest api design principles. (variant 1)",
+    "skill": "rest_api",
+    "tier": 1,
+    "bloom_level": "understand",
+    "source": "generated",
+    "reference_answers": [
+     "A REST API models the domain as resources identified by URLs and uses HTTP methods to act on them. GET should be safe, meaning that it does not change state. PUT and DELETE are idempotent, so repeating the same request has the same effect as sending it once, whereas POST is generally not. Status codes tell the client what happened: 2xx for success, 4xx for client errors and 5xx for server errors."
+    ],
+    "key_points": [
+     {
+      "text": "A REST API models the domain as resources identified by URLs and uses HTTP methods to act on them.",
+      "weight": 1.0,
+      "source_passage_ids": [
+       "rest_api--design#1"
+      ]
+     },
+     {
+      "text": "GET should be safe, meaning that it does not change state.",
+      "weight": 1.0,
+      "source_passage_ids": [
+       "rest_api--design#1"
+      ]
+     },
+     {
+      "text": "PUT and DELETE are idempotent, so repeating the same request has the same effect as sending it once, whereas POST is generally not.",
+      "weight": 1.0,
+      "source_passage_ids": [
+       "rest_api--design#1"
+      ]
+     },
+     {
+      "text": "Status codes tell the client what happened: 2xx for success, 4xx for client errors and 5xx for server errors.",
+      "weight": 1.0,
+      "source_passage_ids": [
+       "rest_api--design#1"
+      ]
+     }
+    ],
+    "passages": [
+     {
+      "id": "rest_api--design#1",
+      "text": "A REST API models the domain as resources identified by URLs and uses HTTP methods to act on them. GET should be safe, meaning that it does not change state. PUT and DELETE are idempotent, so repeating the same request has the same effect as sending it once, whereas POST is generally not. Status codes tell the client what happened: 2xx for success, 4xx for client errors and 5xx for server errors. Requests should be stateless, so each one carries everything the server needs to process it. Consistent error bodies make failures easier to handle in client code.",
+      "skill": "rest_api",
+      "source": "rest_api--design.md",
+      "title": "REST API design principles",
+      "tier": 1
+     },
+     {
+      "id": "rest_api--evolution#1",
+      "text": "Adding optional fields is usually backward compatible, while removing or renaming fields breaks existing clients. Versioning gives consumers time to migrate when a breaking change cannot be avoided. Cursor-based pagination stays stable when rows are inserted, unlike offset pagination, which can skip or repeat items and becomes slow at large offsets. Idempotency keys let clients retry a payment or order request without creating duplicates. Rate limiting protects a service from overload and should answer with status 429 and a hint about when to retry. ETags allow conditional requests that save bandwidth and prevent lost updates.",
+      "skill": "rest_api",
+      "source": "rest_api--evolution.md",
+      "title": "Evolving and protecting REST APIs",
+      "tier": 3
+     }
+    ],
+    "provenance": {
+     "mode": "hybrid",
+     "prompt_hash": "99841843816a4501d0a6cc6b544b3720fc003da23e15e955d944e1d6fc760b58",
+     "model": "mock",
+     "repaired": false,
+     "passage_ids": [
+      "rest_api--design#1",
+      "rest_api--evolution#1"
+     ],
+     "unknown_citations": [],
+     "llm_weights": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    }
+   },
+   "answer": "GET should be safe, meaning that it does not change state. Status codes tell the client what happened: 2xx for success, 4xx for client errors and 5xx for server errors.",
+   "result": {
+    "raw": 0.5214373096823692,
+    "score": 0.5214373096823692,
+    "calibrated": false,
+    "key_points": [
+     {
+      "text": "A REST API models the domain as resources identified by URLs and uses HTTP methods to act on them.",
+      "weight": 1.0,
+      "similarity": 0.0,
+      "covered": false,
+      "best_unit": "GET should be safe, meaning that it does not change state."
+     },
+     {
+      "text": "GET should be safe, meaning that it does not change state.",
+      "weight": 1.0,
+      "similarity": 0.9999999403953552,
+      "covered": true,
+      "best_unit": "GET should be safe, meaning that it does not change state."
+     },
+     {
+      "text": "PUT and DELETE are idempotent, so repeating the same request has the same effect as sending it once, whereas POST is generally not.",
+      "weight": 1.0,
+      "similarity": 0.0857492983341217,
+      "covered": false,
+      "best_unit": "GET should be safe, meaning that it does not change state."
+     },
+     {
+      "text": "Status codes tell the client what happened: 2xx for success, 4xx for client errors and 5xx for server errors.",
+      "weight": 1.0,
+      "similarity": 1.0,
+      "covered": true,
+      "best_unit": "Status codes tell the client what happened: 2xx for success, 4xx for client errors and 5xx for server errors."
+     }
+    ]
+   },
+   "p_before": 0.25,
+   "p_after": 0.3585749239,
+   "tier_before": 1,
+   "tier_after": 1,
+   "elapsed_s": 0.016875505447387695,
+   "late": false
+  },
+  {
+   "number": 5,
+   "question": {
+    "id": "b02527055669-g5",
+    "text": "[React] Describe how you would apply effects and performance in react. (variant 2)",
+    "skill": "react",
+    "tier": 2,
+    "bloom_level": "apply",
+    "source": "generated",
+    "reference_answers": [
+     "An effect synchronises a component with something outside React, such as a subscription or a timer. The dependency array must list every reactive value the effect uses, otherwise it can read stale values. A cleanup function runs before the effect repeats and when the component unmounts. Memoisation with memo, useMemo and useCallback avoids repeated work, but it adds complexity and should follow profiling."
+    ],
+    "key_points": [
+     {
+      "text": "An effect synchronises a component with something outside React, such as a subscription or a timer.",
+      "weight": 1.0,
+      "source_passage_ids": [
+       "react--effects-performance#1"
+      ]
+     },
+     {
+      "text": "The dependency array must list every reactive value the effect uses, otherwise it can read stale values.",
+      "weight": 1.0,
+      "source_passage_ids": [
+       "react--effects-performance#1"
+      ]
+     },
+     {
+      "text": "A cleanup function runs before the effect repeats and when the component unmounts.",
+      "weight": 1.0,
+      "source_passage_ids": [
+       "react--effects-performance#1"
+      ]
+     },
+     {
+      "text": "Memoisation with memo, useMemo and useCallback avoids repeated work, but it adds complexity and should follow profiling.",
+      "weight": 1.0,
+      "source_passage_ids": [
+       "react--effects-performance#1"
+      ]
+     }
+    ],
+    "passages": [
+     {
+      "id": "react--state-rendering#1",
+      "text": "A React component describes the interface as a function of its props and state. Changing state through its setter schedules a new render, whereas mutating the state object directly does not. Props are passed from parent to child and must be treated as read-only. Keys help React match list items between renders, so they should be stable and unique rather than array indexes when the order can change. When two components need the same data, the state is lifted to their closest common parent. Values that can be computed from existing props or state should not be stored as separate state.",
+      "skill": "react",
+      "source": "react--state-rendering.md",
+      "title": "State and rendering in React",
+      "tier": 1
+     },
+     {
+      "id": "react--effects-performance#1",
+      "text": "An effect synchronises a component with something outside React, such as a subscription or a timer. The dependency array must list every reactive value the effect uses, otherwise it can read stale values. A cleanup function runs before the effect repeats and when the component unmounts. Memoisation with memo, useMemo and useCallback avoids repeated work, but it adds complexity and should follow profiling. Context updates re-render every component that reads the context, so splitting contexts limits the impact. Long lists can be virtualised so that only the visible rows are rendered. Race conditions in data fetching are avoided by ignoring or aborting outdated requests.",
+      "skill": "react",
+      "source": "react--effects-performance.md",
+      "title": "Effects and performance in React",
+      "tier": 3
+     }
+    ],
+    "provenance": {
+     "mode": "hybrid",
+     "prompt_hash": "e29057719b5461aec4dde06e6b1117453e6cd3e9a2c52f6cc4a5549f43a3043a",
+     "model": "mock",
+     "repaired": false,
+     "passage_ids": [
+      "react--effects-performance#1",
+      "react--state-rendering#1"
+     ],
+     "unknown_citations": [],
+     "llm_weights": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    }
+   },
+   "answer": "A cleanup function runs before the effect repeats and when the component unmounts",
+   "result": {
+    "raw": 0.33254832960665226,
+    "score": 0.33254832960665226,
+    "calibrated": false,
+    "key_points": [
+     {
+      "text": "An effect synchronises a component with something outside React, such as a subscription or a timer.",
+      "weight": 1.0,
+      "similarity": 0.2357022613286972,
+      "covered": false,
+      "best_unit": "A cleanup function runs before the effect repeats and when the component unmounts"
+     },
+     {
+      "text": "The dependency array must list every reactive value the effect uses, otherwise it can read stale values.",
+      "weight": 1.0,
+      "similarity": 0.09449111670255661,
+      "covered": false,
+      "best_unit": "A cleanup function runs before the effect repeats and when the component unmounts"
+     },
+     {
+      "text": "A cleanup function runs before the effect repeats and when the component unmounts.",
+      "weight": 1.0,
+      "similarity": 0.9999999403953552,
+      "covered": true,
+      "best_unit": "A cleanup function runs before the effect repeats and when the component unmounts"
+     },
+     {
+      "text": "Memoisation with memo, useMemo and useCallback avoids repeated work, but it adds complexity and should follow profiling.",
+      "weight": 1.0,
+      "similarity": 0.0,
+      "covered": false,
+      "best_unit": "A cleanup function runs before the effect repeats and when the component unmounts"
+     }
+    ]
+   },
+   "p_before": 0.608451537,
+   "p_after": 0.498090254,
+   "tier_before": 2,
+   "tier_after": 2,
+   "elapsed_s": 0.032637596130371094,
+   "late": false
+  },
+  {
+   "number": 6,
+   "question": {
+    "id": "b02527055669-g6",
+    "text": "[TypeScript] Describe how you would apply the typescript type system. (variant 2)",
+    "skill": "typescript",
+    "tier": 2,
+    "bloom_level": "apply",
+    "source": "generated",
+    "reference_answers": [
+     "TypeScript adds static types to JavaScript, and the types are erased when the code is compiled. The type system is structural, so compatibility depends on the shape of a value and not on its declared name. A union type says that a value may be one of several types, and narrowing uses checks such as typeof to find out which one it is. A discriminated union has a shared literal field that lets the compiler check that every case is handled."
+    ],
+    "key_points": [
+     {
+      "text": "TypeScript adds static types to JavaScript, and the types are erased when the code is compiled.",
+      "weight": 1.0,
+      "source_passage_ids": [
+       "typescript--type-system#1"
+      ]
+     },
+     {
+      "text": "The type system is structural, so compatibility depends on the shape of a value and not on its declared name.",
+      "weight": 1.0,
+      "source_passage_ids": [
+       "typescript--type-system#1"
+      ]
+     },
+     {
+      "text": "A union type says that a value may be one of several types, and narrowing uses checks such as typeof to find out which one it is.",
+      "weight": 1.0,
+      "source_passage_ids": [
+       "typescript--type-system#1"
+      ]
+     },
+     {
+      "text": "A discriminated union has a shared literal field that lets the compiler check that every case is handled.",
+      "weight": 1.0,
+      "source_passage_ids": [
+       "typescript--type-system#1"
+      ]
+     }
+    ],
+    "passages": [
+     {
+      "id": "typescript--type-system#1",
+      "text": "TypeScript adds static types to JavaScript, and the types are erased when the code is compiled. The type system is structural, so compatibility depends on the shape of a value and not on its declared name. A union type says that a value may be one of several types, and narrowing uses checks such as typeof to find out which one it is. A discriminated union has a shared literal field that lets the compiler check that every case is handled. The unknown type is safer than any because it must be narrowed before use. Generics let a function or component work with many types while keeping the relationship between input and output. Since types do not exist at runtime, data from an API still needs validation.",
+      "skill": "typescript",
+      "source": "typescript--type-system.md",
+      "title": "The TypeScript type system",
+      "tier": null
+     }
+    ],
+    "provenance": {
+     "mode": "hybrid",
+     "prompt_hash": "6252c145424b1c31bad6d0d355a67226ccd1bafb355cf3f6994dceefca749fd5",
+     "model": "mock",
+     "repaired": false,
+     "passage_ids": [
+      "typescript--type-system#1"
+     ],
+     "unknown_citations": [],
+     "llm_weights": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    }
+   },
+   "answer": "The type system is structural, so compatibility depends on the shape of a value and not on its declared name. A discriminated union has a shared literal field that lets the compiler check that every case is handled.",
+   "result": {
+    "raw": 0.6026211120188236,
+    "score": 0.6026211120188236,
+    "calibrated": false,
+    "key_points": [
+     {
+      "text": "TypeScript adds static types to JavaScript, and the types are erased when the code is compiled.",
+      "weight": 1.0,
+      "similarity": 0.08362419903278351,
+      "covered": false,
+      "best_unit": "The type system is structural, so compatibility depends on the shape of a value and not on its declared name."
+     },
+     {
+      "text": "The type system is structural, so compatibility depends on the shape of a value and not on its declared name.",
+      "weight": 1.0,
+      "similarity": 1.0,
+      "covered": true,
+      "best_unit": "The type system is structural, so compatibility depends on the shape of a value and not on its declared name."
+     },
+     {
+      "text": "A union type says that a value may be one of several types, and narrowing uses checks such as typeof to find out which one it is.",
+      "weight": 1.0,
+      "similarity": 0.326860249042511,
+      "covered": false,
+      "best_unit": "The type system is structural, so compatibility depends on the shape of a value and not on its declared name."
+     },
+     {
+      "text": "A discriminated union has a shared literal field that lets the compiler check that every case is handled.",
+      "weight": 1.0,
+      "similarity": 1.0,
+      "covered": true,
+      "best_unit": "A discriminated union has a shared literal field that lets the compiler check that every case is handled."
+     }
+    ]
+   },
+   "p_before": 0.5355334543,
+   "p_after": 0.5623685174,
+   "tier_before": 2,
+   "tier_after": 2,
+   "elapsed_s": 0.027835845947265625,
+   "late": false
+  },
+  {
+   "number": 7,
+   "question": {
+    "id": "b02527055669-g7",
+    "text": "[CSS] Describe how you would apply css layout and the cascade. (variant 2)",
+    "skill": "css",
+    "tier": 2,
+    "bloom_level": "apply",
+    "source": "generated",
+    "reference_answers": [
+     "The cascade decides which CSS rule applies by comparing origin and importance, then specificity, then source order. Flexbox arranges items along one axis and suits toolbars and rows of cards. Grid controls rows and columns together and suits page-level layouts. In the box model, border-box sizing includes padding and border in the declared width, which makes sizes easier to predict."
+    ],
+    "key_points": [
+     {
+      "text": "The cascade decides which CSS rule applies by comparing origin and importance, then specificity, then source order.",
+      "weight": 1.0,
+      "source_passage_ids": [
+       "css--layout#1"
+      ]
+     },
+     {
+      "text": "Flexbox arranges items along one axis and suits toolbars and rows of cards.",
+      "weight": 1.0,
+      "source_passage_ids": [
+       "css--layout#1"
+      ]
+     },
+     {
+      "text": "Grid controls rows and columns together and suits page-level layouts.",
+      "weight": 1.0,
+      "source_passage_ids": [
+       "css--layout#1"
+      ]
+     },
+     {
+      "text": "In the box model, border-box sizing includes padding and border in the declared width, which makes sizes easier to predict.",
+      "weight": 1.0,
+      "source_passage_ids": [
+       "css--layout#1"
+      ]
+     }
+    ],
+    "passages": [
+     {
+      "id": "css--layout#1",
+      "text": "The cascade decides which CSS rule applies by comparing origin and importance, then specificity, then source order. Flexbox arranges items along one axis and suits toolbars and rows of cards. Grid controls rows and columns together and suits page-level layouts. In the box model, border-box sizing includes padding and border in the declared width, which makes sizes easier to predict. Media queries adapt the layout to the viewport, and starting from the small screen keeps the base styles simple. Relative units such as rem respect the user's font size settings. Animating transform and opacity is usually smoother than animating properties that trigger layout.",
+      "skill": "css",
+      "source": "css--layout.md",
+      "title": "CSS layout and the cascade",
+      "tier": null
+     }
+    ],
+    "provenance": {
+     "mode": "hybrid",
+     "prompt_hash": "444befeb0cf6ba7818be5e83993b86d77a93cc6c61150e407b15d41333da93f6",
+     "model": "mock",
+     "repaired": false,
+     "passage_ids": [
+      "css--layout#1"
+     ],
+     "unknown_citations": [],
+     "llm_weights": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    }
+   },
+   "answer": "The cascade decides which CSS rule applies by comparing origin and importance, then specificity, then source order. Flexbox arranges items along one axis and suits toolbars and rows of cards. In the box model, border-box sizing includes padding and border in the declared width, which makes sizes easier to predict.",
+   "result": {
+    "raw": 0.8221687376499176,
+    "score": 0.8221687376499176,
+    "calibrated": false,
+    "key_points": [
+     {
+      "text": "The cascade decides which CSS rule applies by comparing origin and importance, then specificity, then source order.",
+      "weight": 1.0,
+      "similarity": 0.9999999403953552,
+      "covered": true,
+      "best_unit": "The cascade decides which CSS rule applies by comparing origin and importance, then specificity, then source order."
+     },
+     {
+      "text": "Flexbox arranges items along one axis and suits toolbars and rows of cards.",
+      "weight": 1.0,
+      "similarity": 0.9999998807907104,
+      "covered": true,
+      "best_unit": "Flexbox arranges items along one axis and suits toolbars and rows of cards."
+     },
+     {
+      "text": "Grid controls rows and columns together and suits page-level layouts.",
+      "weight": 1.0,
+      "similarity": 0.28867512941360474,
+      "covered": false,
+      "best_unit": "Flexbox arranges items along one axis and suits toolbars and rows of cards."
+     },
+     {
+      "text": "In the box model, border-box sizing includes padding and border in the declared width, which makes sizes easier to predict.",
+      "weight": 1.0,
+      "similarity": 1.0,
+      "covered": true,
+      "best_unit": "In the box model, border-box sizing includes padding and border in the declared width, which makes sizes easier to predict."
+     }
+    ]
+   },
+   "p_before": 0.6288674951,
+   "p_after": 0.7061879921,
+   "tier_before": 2,
+   "tier_after": 3,
+   "elapsed_s": 0.03426480293273926,
+   "late": false
+  },
+  {
+   "number": 8,
+   "question": {
+    "id": "b02527055669-g8",
+    "text": "[Unit Testing] Explain the main ideas of writing useful automated tests. (variant 1)",
+    "skill": "unit_testing",
+    "tier": 1,
+    "bloom_level": "understand",
+    "source": "generated",
+    "reference_answers": [
+     "A unit test checks one behaviour in isolation and should run quickly and give the same result every time. Tests that assert on observable behaviour survive refactoring better than tests tied to implementation details. Replacing slow or unpredictable dependencies with test doubles keeps tests fast, but too many mocks can hide integration faults. In interface tests, finding elements by role or label mirrors how people use the page."
+    ],
+    "key_points": [
+     {
+      "text": "A unit test checks one behaviour in isolation and should run quickly and give the same result every time.",
+      "weight": 1.0,
+      "source_passage_ids": [
+       "unit_testing--practice#1"
+      ]
+     },
+     {
+      "text": "Tests that assert on observable behaviour survive refactoring better than tests tied to implementation details.",
+      "weight": 1.0,
+      "source_passage_ids": [
+       "unit_testing--practice#1"
+      ]
+     },
+     {
+      "text": "Replacing slow or unpredictable dependencies with test doubles keeps tests fast, but too many mocks can hide integration faults.",
+      "weight": 1.0,
+      "source_passage_ids": [
+       "unit_testing--practice#1"
+      ]
+     },
+     {
+      "text": "In interface tests, finding elements by role or label mirrors how people use the page.",
+      "weight": 1.0,
+      "source_passage_ids": [
+       "unit_testing--practice#1"
+      ]
+     }
+    ],
+    "passages": [
+     {
+      "id": "unit_testing--practice#1",
+      "text": "A unit test checks one behaviour in isolation and should run quickly and give the same result every time. Tests that assert on observable behaviour survive refactoring better than tests tied to implementation details. Replacing slow or unpredictable dependencies with test doubles keeps tests fast, but too many mocks can hide integration faults. In interface tests, finding elements by role or label mirrors how people use the page. Covering boundary values and error paths often finds more defects than adding further normal cases. High coverage shows that code was executed, not that its results were checked.",
+      "skill": "unit_testing",
+      "source": "unit_testing--practice.md",
+      "title": "Writing useful automated tests",
+      "tier": null
+     }
+    ],
+    "provenance": {
+     "mode": "hybrid",
+     "prompt_hash": "a19e1ac129683bf29bc25eff3d0945fca541a015611f8a03042b00daf0d07a02",
+     "model": "mock",
+     "repaired": false,
+     "passage_ids": [
+      "unit_testing--practice#1"
+     ],
+     "unknown_citations": [],
+     "llm_weights": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    }
+   },
+   "answer": "Not sure.",
+   "result": {
+    "raw": 0.0,
+    "score": 0.0,
+    "calibrated": false,
+    "key_points": [
+     {
+      "text": "A unit test checks one behaviour in isolation and should run quickly and give the same result every time.",
+      "weight": 1.0,
+      "similarity": 0.0,
+      "covered": false,
+      "best_unit": "Not sure."
+     },
+     {
+      "text": "Tests that assert on observable behaviour survive refactoring better than tests tied to implementation details.",
+      "weight": 1.0,
+      "similarity": 0.0,
+      "covered": false,
+      "best_unit": "Not sure."
+     },
+     {
+      "text": "Replacing slow or unpredictable dependencies with test doubles keeps tests fast, but too many mocks can hide integration faults.",
+      "weight": 1.0,
+      "similarity": 0.0,
+      "covered": false,
+      "best_unit": "Not sure."
+     },
+     {
+      "text": "In interface tests, finding elements by role or label mirrors how people use the page.",
+      "weight": 1.0,
+      "similarity": 0.0,
+      "covered": false,
+      "best_unit": "Not sure."
+     }
+    ]
+   },
+   "p_before": 0.25,
+   "p_after": 0.15,
+   "tier_before": 1,
+   "tier_after": 1,
+   "elapsed_s": 0.037432193756103516,
+   "late": false
+  },
+  {
+   "number": 9,
+   "question": {
+    "id": "b02527055669-g9",
+    "text": "[REST API] Explain the main ideas of evolving and protecting rest apis. (variant 2)",
+    "skill": "rest_api",
+    "tier": 1,
+    "bloom_level": "understand",
+    "source": "generated",
+    "reference_answers": [
+     "Adding optional fields is usually backward compatible, while removing or renaming fields breaks existing clients. Versioning gives consumers time to migrate when a breaking change cannot be avoided. Cursor-based pagination stays stable when rows are inserted, unlike offset pagination, which can skip or repeat items and becomes slow at large offsets. Idempotency keys let clients retry a payment or order request without creating duplicates."
+    ],
+    "key_points": [
+     {
+      "text": "Adding optional fields is usually backward compatible, while removing or renaming fields breaks existing clients.",
+      "weight": 1.0,
+      "source_passage_ids": [
+       "rest_api--evolution#1"
+      ]
+     },
+     {
+      "text": "Versioning gives consumers time to migrate when a breaking change cannot be avoided.",
+      "weight": 1.0,
+      "source_passage_ids": [
+       "rest_api--evolution#1"
+      ]
+     },
+     {
+      "text": "Cursor-based pagination stays stable when rows are inserted, unlike offset pagination, which can skip or repeat items and becomes slow at large offsets.",
+      "weight": 1.0,
+      "source_passage_ids": [
+       "rest_api--evolution#1"
+      ]
+     },
+     {
+      "text": "Idempotency keys let clients retry a payment or order request without creating duplicates.",
+      "weight": 1.0,
+      "source_passage_ids": [
+       "rest_api--evolution#1"
+      ]
+     }
+    ],
+    "passages": [
+     {
+      "id": "rest_api--design#1",
+      "text": "A REST API models the domain as resources identified by URLs and uses HTTP methods to act on them. GET should be safe, meaning that it does not change state. PUT and DELETE are idempotent, so repeating the same request has the same effect as sending it once, whereas POST is generally not. Status codes tell the client what happened: 2xx for success, 4xx for client errors and 5xx for server errors. Requests should be stateless, so each one carries everything the server needs to process it. Consistent error bodies make failures easier to handle in client code.",
+      "skill": "rest_api",
+      "source": "rest_api--design.md",
+      "title": "REST API design principles",
+      "tier": 1
+     },
+     {
+      "id": "rest_api--evolution#1",
+      "text": "Adding optional fields is usually backward compatible, while removing or renaming fields breaks existing clients. Versioning gives consumers time to migrate when a breaking change cannot be avoided. Cursor-based pagination stays stable when rows are inserted, unlike offset pagination, which can skip or repeat items and becomes slow at large offsets. Idempotency keys let clients retry a payment or order request without creating duplicates. Rate limiting protects a service from overload and should answer with status 429 and a hint about when to retry. ETags allow conditional requests that save bandwidth and prevent lost updates.",
+      "skill": "rest_api",
+      "source": "rest_api--evolution.md",
+      "title": "Evolving and protecting REST APIs",
+      "tier": 3
+     }
+    ],
+    "provenance": {
+     "mode": "hybrid",
+     "prompt_hash": "ad3bbc1b824f49c0b9aa3cad527228d5ec6eb4a1e6f3fcde74731022a99ffc3c",
+     "model": "mock",
+     "repaired": false,
+     "passage_ids": [
+      "rest_api--design#1",
+      "rest_api--evolution#1"
+     ],
+     "unknown_citations": [],
+     "llm_weights": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    }
+   },
+   "answer": "Adding optional fields is usually backward compatible, while removing or renaming fields breaks existing clients. Cursor-based pagination stays stable when rows are inserted, unlike offset pagination, which can skip or repeat items and becomes slow at large offsets",
+   "result": {
+    "raw": 0.5313111990690231,
+    "score": 0.5313111990690231,
+    "calibrated": false,
+    "key_points": [
+     {
+      "text": "Adding optional fields is usually backward compatible, while removing or renaming fields breaks existing clients.",
+      "weight": 1.0,
+      "similarity": 0.9999999403953552,
+      "covered": true,
+      "best_unit": "Adding optional fields is usually backward compatible, while removing or renaming fields breaks existing clients."
+     },
+     {
+      "text": "Versioning gives consumers time to migrate when a breaking change cannot be avoided.",
+      "weight": 1.0,
+      "similarity": 0.0,
+      "covered": false,
+      "best_unit": "Adding optional fields is usually backward compatible, while removing or renaming fields breaks existing clients."
+     },
+     {
+      "text": "Cursor-based pagination stays stable when rows are inserted, unlike offset pagination, which can skip or repeat items and becomes slow at large offsets.",
+      "weight": 1.0,
+      "similarity": 1.0,
+      "covered": true,
+      "best_unit": "Cursor-based pagination stays stable when rows are inserted, unlike offset pagination, which can skip or repeat items and becomes slow at large offsets"
+     },
+     {
+      "text": "Idempotency keys let clients retry a payment or order request without creating duplicates.",
+      "weight": 1.0,
+      "similarity": 0.1252448558807373,
+      "covered": false,
+      "best_unit": "Adding optional fields is usually backward compatible, while removing or renaming fields breaks existing clients."
+     }
+    ]
+   },
+   "p_before": 0.3585749239,
+   "p_after": 0.427669434,
+   "tier_before": 1,
+   "tier_after": 1,
+   "elapsed_s": 0.030311107635498047,
+   "late": false
+  },
+  {
+   "number": 10,
+   "question": {
+    "id": "b02527055669-g10",
+    "text": "[Docker] Explain the main ideas of images, containers and layers. (variant 1)",
+    "skill": "docker",
+    "tier": 1,
+    "bloom_level": "understand",
+    "source": "generated",
+    "reference_answers": [
+     "A Docker image is a read-only template, and a container is a running instance of an image with its own writable layer. Each instruction in a Dockerfile that changes the filesystem creates a layer, and unchanged layers are reused from the build cache. Copying the dependency manifest and installing packages before copying the source code keeps the cache valid when only the code changes. Data written inside a container is lost when the container is removed, so persistent data belongs in a volume."
+    ],
+    "key_points": [
+     {
+      "text": "A Docker image is a read-only template, and a container is a running instance of an image with its own writable layer.",
+      "weight": 1.0,
+      "source_passage_ids": [
+       "docker--images-containers#1"
+      ]
+     },
+     {
+      "text": "Each instruction in a Dockerfile that changes the filesystem creates a layer, and unchanged layers are reused from the build cache.",
+      "weight": 1.0,
+      "source_passage_ids": [
+       "docker--images-containers#1"
+      ]
+     },
+     {
+      "text": "Copying the dependency manifest and installing packages before copying the source code keeps the cache valid when only the code changes.",
+      "weight": 1.0,
+      "source_passage_ids": [
+       "docker--images-containers#1"
+      ]
+     },
+     {
+      "text": "Data written inside a container is lost when the container is removed, so persistent data belongs in a volume.",
+      "weight": 1.0,
+      "source_passage_ids": [
+       "docker--images-containers#1"
+      ]
+     }
+    ],
+    "passages": [
+     {
+      "id": "docker--images-containers#1",
+      "text": "A Docker image is a read-only template, and a container is a running instance of an image with its own writable layer. Each instruction in a Dockerfile that changes the filesystem creates a layer, and unchanged layers are reused from the build cache. Copying the dependency manifest and installing packages before copying the source code keeps the cache valid when only the code changes. Data written inside a container is lost when the container is removed, so persistent data belongs in a volume. Containers share the host kernel, which makes them lighter than virtual machines. Publishing a port maps a port on the host to a port in the container.",
+      "skill": "docker",
+      "source": "docker--images-containers.md",
+      "title": "Images, containers and layers",
+      "tier": 1
+     },
+     {
+      "id": "docker--production#1",
+      "text": "Multi-stage builds compile in one stage and copy only the finished artefacts into a small final image. Smaller images start faster and have a smaller attack surface. Containers should run as a non-root user to limit the damage of a compromise. Secrets must not be baked into images, because anyone who can pull the image can read its layers. Memory and CPU limits stop one container from starving the others on the same host. A health check lets the platform detect and replace a container that is running but not working. Pinning base images by digest makes builds reproducible.",
+      "skill": "docker",
+      "source": "docker--production.md",
+      "title": "Running Docker in production",
+      "tier": 3
+     }
+    ],
+    "provenance": {
+     "mode": "hybrid",
+     "prompt_hash": "67001c36b9583fcd7d3800bc3af9298e085a56f596a15182212472144f5057dd",
+     "model": "mock",
+     "repaired": false,
+     "passage_ids": [
+      "docker--images-containers#1",
+      "docker--production#1"
+     ],
+     "unknown_citations": [],
+     "llm_weights": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    }
+   },
+   "answer": "Each instruction in a Dockerfile that changes the filesystem creates a layer, and unchanged layers are reused from the build cache. Copying the dependency manifest and installing packages before copying the source code keeps the cache valid when only the code changes. Data written inside a container is lost when the container is removed, so persistent data belongs in a volume.",
+   "result": {
+    "raw": 0.7834076397120953,
+    "score": 0.7834076397120953,
+    "calibrated": false,
+    "key_points": [
+     {
+      "text": "A Docker image is a read-only template, and a container is a running instance of an image with its own writable layer.",
+      "weight": 1.0,
+      "similarity": 0.13363061845302582,
+      "covered": false,
+      "best_unit": "Data written inside a container is lost when the container is removed, so persistent data belongs in a volume."
+     },
+     {
+      "text": "Each instruction in a Dockerfile that changes the filesystem creates a layer, and unchanged layers are reused from the build cache.",
+      "weight": 1.0,
+      "similarity": 1.0,
+      "covered": true,
+      "best_unit": "Each instruction in a Dockerfile that changes the filesystem creates a layer, and unchanged layers are reused from the build cache."
+     },
+     {
+      "text": "Copying the dependency manifest and installing packages before copying the source code keeps the cache valid when only the code changes.",
+      "weight": 1.0,
+      "similarity": 0.9999999403953552,
+      "covered": true,
+      "best_unit": "Copying the dependency manifest and installing packages before copying the source code keeps the cache valid when only the code changes."
+     },
+     {
+      "text": "Data written inside a container is lost when the container is removed, so persistent data belongs in a volume.",
+      "weight": 1.0,
+      "similarity": 1.0,
+      "covered": true,
+      "best_unit": "Data written inside a container is lost when the container is removed, so persistent data belongs in a volume."
+     }
+    ]
+   },
+   "p_before": 0.25,
+   "p_after": 0.4633630559,
+   "tier_before": 1,
+   "tier_after": 1,
+   "elapsed_s": 0.0354304313659668,
+   "late": false
+  }
+ ],
+ "report": {
+  "session_id": "b02527055669",
+  "title": "Mid-level Frontend Engineer",
+  "seniority": "mid",
+  "required_level": 0.5,
+  "fit_score": 56.718957599999996,
+  "fit_estimate": "evidence_only",
+  "fit_score_evidence_only": 56.718957599999996,
+  "fit_score_p_t": 50.01995450900001,
+  "jd_weight_coverage": 1.0,
+  "calibrated": false,
+  "stop_reason": "budget_used",
+  "skills": [
+   {
+    "key": "react",
+    "display": "React",
+    "status": "matched",
+    "requirement": "required",
+    "weight": 1.0,
+    "p0": 0.5,
+    "p_final": 0.498090254,
+    "evidence_estimate": 0.49701602,
+    "final_tier": 2,
+    "questions": 2,
+    "mean_score": 0.5518385861068964,
+    "claimed_level": "advanced",
+    "demonstrated_level": "intermediate",
+    "verdict": "overstated"
+   },
+   {
+    "key": "typescript",
+    "display": "TypeScript",
+    "status": "matched",
+    "requirement": "required",
+    "weight": 1.0,
+    "p0": 0.5,
+    "p_final": 0.5623685174,
+    "evidence_estimate": 0.59745081,
+    "final_tier": 2,
+    "questions": 2,
+    "mean_score": 0.5957273738458753,
+    "claimed_level": "intermediate",
+    "demonstrated_level": "intermediate",
+    "verdict": "confirmed"
+   },
+   {
+    "key": "css",
+    "display": "CSS",
+    "status": "matched",
+    "requirement": "required",
+    "weight": 1.0,
+    "p0": 0.5,
+    "p_final": 0.7061879921,
+    "evidence_estimate": 0.82216874,
+    "final_tier": 3,
+    "questions": 2,
+    "mean_score": 0.8221687376499176,
+    "claimed_level": "advanced",
+    "demonstrated_level": "intermediate",
+    "verdict": "insufficient_evidence"
+   },
+   {
+    "key": "rest_api",
+    "display": "REST API",
+    "status": "missing",
+    "requirement": "required",
+    "weight": 1.0,
+    "p0": 0.25,
+    "p_final": 0.427669434,
+    "evidence_estimate": 0.52760849,
+    "final_tier": 1,
+    "questions": 2,
+    "mean_score": 0.5263742543756962,
+    "claimed_level": null,
+    "demonstrated_level": "beginner",
+    "verdict": "not_claimed"
+   },
+   {
+    "key": "unit_testing",
+    "display": "Unit Testing",
+    "status": "matched",
+    "requirement": "preferred",
+    "weight": 0.5,
+    "p0": 0.25,
+    "p_final": 0.15,
+    "evidence_estimate": 0.0,
+    "final_tier": 1,
+    "questions": 1,
+    "mean_score": 0.0,
+    "claimed_level": "beginner",
+    "demonstrated_level": null,
+    "verdict": "insufficient_evidence"
+   },
+   {
+    "key": "docker",
+    "display": "Docker",
+    "status": "missing",
+    "requirement": "preferred",
+    "weight": 0.5,
+    "p0": 0.25,
+    "p_final": 0.4633630559,
+    "evidence_estimate": 0.78340764,
+    "final_tier": 1,
+    "questions": 1,
+    "mean_score": 0.7834076397120953,
+    "claimed_level": null,
+    "demonstrated_level": null,
+    "verdict": "not_claimed"
+   },
+   {
+    "key": "javascript",
+    "display": "JavaScript",
+    "status": "cv_only",
+    "requirement": "none",
+    "weight": 0.0,
+    "p0": 0.5,
+    "p_final": 0.5,
+    "evidence_estimate": null,
+    "final_tier": 2,
+    "questions": 0,
+    "mean_score": null,
+    "claimed_level": null,
+    "demonstrated_level": null,
+    "verdict": "not_claimed"
+   },
+   {
+    "key": "nodejs",
+    "display": "Node.js",
+    "status": "cv_only",
+    "requirement": "none",
+    "weight": 0.0,
+    "p0": 0.5,
+    "p_final": 0.5,
+    "evidence_estimate": null,
+    "final_tier": 2,
+    "questions": 0,
+    "mean_score": null,
+    "claimed_level": "intermediate",
+    "demonstrated_level": null,
+    "verdict": "insufficient_evidence"
+   }
+  ],
+  "feedback": {
+   "summary": "Mock feedback assembled from the missed key points.",
+   "items": [
+    {
+     "skill": "React",
+     "feedback": "Review these points: Keys help React match list items between renders, so they should be stable and unique rather than array indexes when the order can change. An effect synchronises a component with something outside React, such as a subscription or a timer.",
+     "source_passage_ids": [
+      "react--state-rendering#1"
+     ]
+    },
+    {
+     "skill": "Unit Testing",
+     "feedback": "Review these points: A unit test checks one behaviour in isolation and should run quickly and give the same result every time. Tests that assert on observable behaviour survive refactoring better than tests tied to implementation details.",
+     "source_passage_ids": [
+      "unit_testing--practice#1"
+     ]
+    }
+   ]
+  },
+  "feedback_source": "llm"
+ },
+ "settings": {
+  "seed": 42,
+  "models": {
+   "embedder": "sentence-transformers/all-MiniLM-L6-v2",
+   "embedder_max_seq_length": 512,
+   "cross_encoder": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+   "spacy": "en_core_web_sm"
+  },
+  "llm": {
+   "provider": "mock",
+   "ollama_model": "qwen2.5:7b-instruct",
+   "ollama_url": "http://localhost:11434",
+   "ollama_num_ctx": 8192,
+   "anthropic_model": "claude-opus-5-5",
+   "anthropic_effort": "medium",
+   "max_tokens": 16000,
+   "timeout_s": 300.0
+  },
+  "skills": {
+   "embedding_threshold": 0.8,
+   "weight_required": 1.0,
+   "weight_preferred": 0.5
+  },
+  "planner": {
+   "budgets": {
+    "intern": 8,
+    "junior": 8,
+    "mid": 10,
+    "senior": 12,
+    "lead": 12
+   },
+   "max_questions_per_skill": 4,
+   "default_start_tier": {
+    "intern": 1,
+    "junior": 1,
+    "mid": 2,
+    "senior": 2,
+    "lead": 2
+   },
+   "max_start_tier": {
+    "intern": 1,
+    "junior": 2,
+    "mid": 2,
+    "senior": 3,
+    "lead": 3
+   },
+   "p0_by_tier": {
+    "1": 0.25,
+    "2": 0.5,
+    "3": 0.75
+   }
+  },
+  "retrieval": {
+   "chunk_tokens": 400,
+   "chunk_overlap": 50,
+   "candidates_per_retriever": 50,
+   "rrf_k": 60,
+   "rerank_top": 20,
+   "keep_passages": 5,
+   "keep_questions": 3,
+   "relaxed_min_score": 0.05
+  },
+  "generation": {
+   "mode": "hybrid",
+   "theta": 0.5,
+   "use_llm_key_point_weights": false
+  },
+  "scoring": {
+   "covered_threshold": 0.55,
+   "calibration_file": "config/calibration.json"
+  },
+  "adaptive": {
+   "alpha": 0.4,
+   "tau_high": 0.7,
+   "tau_low": 0.35,
+   "epsilon": 0.05,
+   "min_answers_required_skill": 2,
+   "unconfirmed_claim_bonus": 0.25,
+   "question_time_limit_s": 180.0,
+   "session_time_limit_s": 1800.0
+  },
+  "report": {
+   "headline_estimate": "evidence_only",
+   "min_answers_for_verdict": 2,
+   "weak_skill_threshold": 0.5,
+   "required_level": {
+    "intern": 0.35,
+    "junior": 0.35,
+    "mid": 0.5,
+    "senior": 0.7,
+    "lead": 0.7
+   }
+  },
+  "privacy": {
+   "store_raw_cv": false
+  },
+  "candidate": {
+   "show_scores": false,
+   "show_skill": true,
+   "show_feedback": false,
+   "show_survey": true
+  },
+  "uploads": {
+   "max_mb": 5.0,
+   "max_characters": 60000
+  },
+  "paths": {
+   "taxonomy": "data/taxonomy.yaml",
+   "question_bank": "data/question_bank.csv",
+   "passages": "data/passages",
+   "logs": "C:\\Users\\DELL\\AppData\\Local\\Temp\\tmpds6vecnb\\logs",
+   "database": "C:\\Users\\DELL\\AppData\\Local\\Temp\\tmpds6vecnb\\a.db",
+   "raw_cvs": "data/raw_cvs"
+  }
+ },
+ "knowledge": "625a2e0c53019f5e"
+}

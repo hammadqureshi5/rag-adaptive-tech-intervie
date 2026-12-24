@@ -127,6 +127,33 @@ def test_replay_detects_tampering_and_survives_knowledge_edits(client):
     assert not tampered["matches"] and "score" in tampered["differences"][0]
 
 
+def test_exports(client):
+    import csv
+    import io
+
+    import pymupdf
+
+    job = make_job(client)
+    token = begin(client, job)
+    session_id = only_interview(client, job)["id"]
+    export = lambda kind: client.get(f"/api/interviews/{session_id}/export?kind={kind}", headers=client.admin)
+    assert export("pdf").status_code == 409
+    finish(client, token, "=HYPERLINK(1) <b>markup</b> & caf\u00e9\nsecond line")
+    detail = only_interview(client, job)
+
+    pdf = export("pdf")
+    assert pdf.headers["content-type"] == "application/pdf"
+    text = "".join(page.get_text() for page in pymupdf.open(stream=pdf.content))
+    assert "Junior Backend Developer" in text and "<b>markup</b> & caf\u00e9" in text and "uncalibrated" in text
+    assert f"Job fit: {detail['fit_score']:.0f} / 100" in text
+
+    rows = list(csv.DictReader(io.StringIO(export("answers").content.decode("utf-8-sig"))))
+    assert len(rows) == 8 and rows[0]["answer"].startswith("'=HYPERLINK")
+    assert float(rows[0]["score"]) == pytest.approx(detail["transcript"][0]["result"]["score"], abs=1e-4)
+    skills = list(csv.DictReader(io.StringIO(export("skills").content.decode("utf-8-sig"))))
+    assert [s["skill"] for s in skills] == [s["display"] for s in detail["report"]["skills"]]
+
+
 def test_ending_early_is_replayable(client):
     job = make_job(client)
     token = begin(client, job)

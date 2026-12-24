@@ -1,0 +1,42 @@
+{
+ "id": "e37c71f2726a",
+ "link_token": "LOo3SEsUWse18UkSn5fBUFJwWjo9cI_-",
+ "title": "Mid-level Frontend Engineer",
+ "description": "You will build the customer dashboard of our analytics product together with a designer.\n\nRequired:\n- React for building interactive dashboard views\n- TypeScript across the whole frontend codebase\n- CSS for responsive layouts on phones and desktops\n- REST API integration with the reporting backend\n\nPreferred:\n- Unit Testing of components and hooks\n- Docker for local development environments\n",
+ "status": "ready",
+ "error": null,
+ "profile": {
+  "title": "Mid-level Frontend Engineer",
+  "seniority": "mid",
+  "required_skills": [
+   {
+    "name": "React",
+    "context": "React for building interactive dashboard views"
+   },
+   {
+    "name": "TypeScript",
+    "context": "TypeScript across the whole frontend codebase"
+   },
+   {
+    "name": "CSS",
+    "context": "CSS for responsive layouts on phones and desktops"
+   },
+   {
+    "name": "REST API",
+    "context": "REST API integration with the reporting backend"
+   }
+  ],
+  "preferred_skills": [
+   {
+    "name": "Unit Testing",
+    "context": "Unit Testing of components and hooks"
+   },
+   {
+    "name": "Docker",
+    "context": "Docker for local development environments"
+   }
+  ]
+ },
+ "created_at": "2026-12-24T10:19:56.085265Z",
+ "candidates": 1
+}
