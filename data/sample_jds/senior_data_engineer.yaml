@@ -1,0 +1,14 @@
+title: Senior Data Engineer
+description: |
+  You will own the batch and streaming pipelines that feed our reporting warehouse.
+
+  Required:
+  - Python for writing pipeline code and shared libraries
+  - SQL for transforming and validating large tables
+  - Apache Spark for processing several terabytes of events per day
+  - Apache Airflow for scheduling and monitoring pipelines
+  - Data Warehousing with well-designed dimensional models
+
+  Preferred:
+  - Apache Kafka for ingesting events
+  - Docker for packaging jobs

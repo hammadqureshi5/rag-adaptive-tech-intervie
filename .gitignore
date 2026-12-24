@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+logs/
+data/.cache/
+data/raw_cvs/
+*.db
+node_modules/
+dist/
+backend/eval/results/

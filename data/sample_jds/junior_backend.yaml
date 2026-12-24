@@ -1,0 +1,13 @@
+title: Junior Backend Developer
+description: |
+  We are looking for a backend developer to help maintain our order management platform.
+
+  Required:
+  - Python for building and maintaining backend services
+  - SQL for querying and updating the orders database
+  - REST API development for the mobile and web clients
+  - Git for daily collaboration in a shared repository
+
+  Preferred:
+  - Docker for running services locally and in staging
+  - PostgreSQL experience in a production system

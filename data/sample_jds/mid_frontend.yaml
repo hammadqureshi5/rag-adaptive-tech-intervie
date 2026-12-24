@@ -1,0 +1,13 @@
+title: Mid-level Frontend Engineer
+description: |
+  You will build the customer dashboard of our analytics product together with a designer.
+
+  Required:
+  - React for building interactive dashboard views
+  - TypeScript across the whole frontend codebase
+  - CSS for responsive layouts on phones and desktops
+  - REST API integration with the reporting backend
+
+  Preferred:
+  - Unit Testing of components and hooks
+  - Docker for local development environments

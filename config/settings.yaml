@@ -1,0 +1,81 @@
+# The single source of configuration. Every value can be overridden with an
+# environment variable: CVI_<SECTION>__<KEY>, e.g. CVI_LLM__PROVIDER=ollama
+seed: 42
+
+models:
+  embedder: sentence-transformers/all-MiniLM-L6-v2
+  # MiniLM's default is 256 word-pieces, which would silently truncate the
+  # ~400-token passages and long code answers. 512 is the architecture's limit.
+  embedder_max_seq_length: 512
+  cross_encoder: cross-encoder/ms-marco-MiniLM-L-6-v2
+  spacy: en_core_web_sm
+
+llm:
+  provider: mock            # mock | ollama | anthropic
+  ollama_model: qwen2.5:7b-instruct
+  ollama_url: http://localhost:11434
+  ollama_num_ctx: 8192
+  anthropic_model: claude-opus-5-5
+  anthropic_effort: medium
+  max_tokens: 16000
+  timeout_s: 300
+
+skills:
+  embedding_threshold: 0.80
+  weight_required: 1.0
+  weight_preferred: 0.5
+
+planner:
+  budgets: {intern: 8, junior: 8, mid: 10, senior: 12, lead: 12}
+  # Without a cap JD skills always absorb the whole budget and CV-only skills
+  # could never be asked about.
+  max_questions_per_skill: 4
+  default_start_tier: {intern: 1, junior: 1, mid: 2, senior: 2, lead: 2}
+  max_start_tier: {intern: 1, junior: 2, mid: 2, senior: 3, lead: 3}
+  p0_by_tier: {1: 0.25, 2: 0.50, 3: 0.75}
+
+retrieval:
+  chunk_tokens: 400
+  chunk_overlap: 50
+  candidates_per_retriever: 50
+  rrf_k: 60
+  rerank_top: 20
+  keep_passages: 5
+  keep_questions: 3
+  # Used only when a skill has no tagged passage and the skill filter is relaxed:
+  # passages below this normalised re-ranker score are dropped.
+  relaxed_min_score: 0.05
+
+generation:
+  mode: hybrid              # hybrid | bank_only | generate_only | generate_no_retrieval
+  theta: 0.5                # NOT calibrated yet
+  use_llm_key_point_weights: false
+
+scoring:
+  covered_threshold: 0.55
+  calibration_file: config/calibration.json
+
+adaptive:
+  alpha: 0.4
+  tau_high: 0.70
+  tau_low: 0.35
+  epsilon: 0.05
+  min_answers_required_skill: 2
+  unconfirmed_claim_bonus: 0.25
+  question_time_limit_s: 180
+  session_time_limit_s: 1800
+
+report:
+  headline_estimate: evidence_only   # evidence_only | p_t
+  min_answers_for_verdict: 2
+  weak_skill_threshold: 0.5
+  required_level: {intern: 0.35, junior: 0.35, mid: 0.50, senior: 0.70, lead: 0.70}
+
+privacy:
+  store_raw_cv: false
+
+paths:
+  taxonomy: data/taxonomy.yaml
+  question_bank: data/question_bank.csv
+  passages: data/passages
+  logs: logs

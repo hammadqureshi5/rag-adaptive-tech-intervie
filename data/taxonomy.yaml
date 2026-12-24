@@ -1,0 +1,93 @@
+# Canonical skills. `display` defaults to the title-cased key. An alias may belong to one skill only.
+python: {display: Python, aliases: [python3, cpython, py], domain: backend}
+java: {display: Java, aliases: [java se, jdk, core java], domain: backend}
+csharp: {display: "C#", aliases: [c sharp, c-sharp], domain: backend}
+cpp: {display: C++, aliases: [cplusplus, c plus plus], domain: systems}
+c: {display: C, aliases: [ansi c], domain: systems}
+go: {display: Go, aliases: [golang], domain: backend}
+rust: {display: Rust, aliases: [rustlang], domain: systems}
+ruby: {display: Ruby, aliases: [], domain: backend}
+php: {display: PHP, aliases: [php7, php8], domain: backend}
+kotlin: {display: Kotlin, aliases: [], domain: mobile}
+swift: {display: Swift, aliases: [], domain: mobile}
+scala: {display: Scala, aliases: [], domain: data}
+r: {display: R, aliases: [r language, rstats], domain: data}
+javascript: {display: JavaScript, aliases: [js, ecmascript, es6, vanilla js], domain: frontend}
+typescript: {display: TypeScript, aliases: [ts], domain: frontend}
+html: {display: HTML, aliases: [html5], domain: frontend}
+css: {display: CSS, aliases: [css3, cascading style sheets, responsive css], domain: frontend}
+sass: {display: Sass, aliases: [scss], domain: frontend}
+tailwind: {display: Tailwind CSS, aliases: [tailwindcss], domain: frontend}
+react: {display: React, aliases: [reactjs, react.js], domain: frontend}
+redux: {display: Redux, aliases: [redux toolkit, rtk], domain: frontend}
+nextjs: {display: Next.js, aliases: [next js], domain: frontend}
+vue: {display: Vue.js, aliases: [vuejs, vue 3], domain: frontend}
+angular: {display: Angular, aliases: [angularjs, angular 2+], domain: frontend}
+svelte: {display: Svelte, aliases: [sveltekit], domain: frontend}
+webpack: {display: Webpack, aliases: [], domain: frontend}
+vite: {display: Vite, aliases: [vitejs], domain: frontend}
+accessibility: {display: Web Accessibility, aliases: [a11y, wcag, aria], domain: frontend}
+nodejs: {display: Node.js, aliases: [node, node js], domain: backend}
+express: {display: Express, aliases: [expressjs, express.js], domain: backend}
+nestjs: {display: NestJS, aliases: [nest.js], domain: backend}
+socketio: {display: Socket.IO, aliases: [websockets, websocket], domain: backend}
+django: {display: Django, aliases: [django rest framework, drf], domain: backend}
+flask: {display: Flask, aliases: [], domain: backend}
+fastapi: {display: FastAPI, aliases: [fast api], domain: backend}
+spring: {display: Spring Boot, aliases: [spring, springboot, spring framework], domain: backend}
+dotnet: {display: .NET, aliases: [asp.net, .net core, asp.net core], domain: backend}
+rails: {display: Ruby on Rails, aliases: [ror], domain: backend}
+laravel: {display: Laravel, aliases: [], domain: backend}
+rest_api: {display: REST API, aliases: [rest, rest apis, restful, restful api, restful apis, restful services, rest api design], domain: backend}
+graphql: {display: GraphQL, aliases: [graph ql], domain: backend}
+grpc: {display: gRPC, aliases: [protocol buffers, protobuf], domain: backend}
+microservices: {display: Microservices, aliases: [microservice architecture], domain: architecture}
+system_design: {display: System Design, aliases: [distributed systems, software architecture], domain: architecture}
+sql: {display: SQL, aliases: [structured query language, sql queries, t-sql, pl/sql], domain: database}
+postgresql: {display: PostgreSQL, aliases: [postgres, psql], domain: database}
+mysql: {display: MySQL, aliases: [mariadb], domain: database}
+sqlserver: {display: SQL Server, aliases: [mssql, ms sql server], domain: database}
+oracle: {display: Oracle Database, aliases: [oracle db], domain: database}
+mongodb: {display: MongoDB, aliases: [mongo], domain: database}
+redis: {display: Redis, aliases: [], domain: database}
+elasticsearch: {display: Elasticsearch, aliases: [elastic search, opensearch], domain: database}
+cassandra: {display: Cassandra, aliases: [apache cassandra], domain: database}
+data_modelling: {display: Data Modelling, aliases: [data modeling, dimensional modelling, dimensional modeling, schema design], domain: data}
+data_warehousing: {display: Data Warehousing, aliases: [data warehouse, data warehouses, star schema], domain: data}
+snowflake: {display: Snowflake, aliases: [], domain: data}
+bigquery: {display: BigQuery, aliases: [google bigquery], domain: data}
+spark: {display: Apache Spark, aliases: [spark, pyspark, spark sql], domain: data}
+kafka: {display: Apache Kafka, aliases: [kafka, kafka streams], domain: data}
+airflow: {display: Apache Airflow, aliases: [airflow], domain: data}
+hadoop: {display: Hadoop, aliases: [hdfs, mapreduce], domain: data}
+dbt: {display: dbt, aliases: [data build tool], domain: data}
+etl: {display: ETL, aliases: [elt, etl pipelines, data pipelines], domain: data}
+pandas: {display: pandas, aliases: [], domain: data}
+numpy: {display: NumPy, aliases: [], domain: data}
+excel: {display: Excel, aliases: [microsoft excel, ms excel], domain: data}
+tableau: {display: Tableau, aliases: [], domain: data}
+powerbi: {display: Power BI, aliases: [microsoft power bi], domain: data}
+machine_learning: {display: Machine Learning, aliases: [ml], domain: ml}
+deep_learning: {display: Deep Learning, aliases: [neural networks], domain: ml}
+nlp: {display: NLP, aliases: [natural language processing], domain: ml}
+scikit_learn: {display: scikit-learn, aliases: [sklearn], domain: ml}
+tensorflow: {display: TensorFlow, aliases: [keras], domain: ml}
+pytorch: {display: PyTorch, aliases: [torch], domain: ml}
+docker: {display: Docker, aliases: [docker compose, containerisation, containerization, containers], domain: devops}
+kubernetes: {display: Kubernetes, aliases: [k8s], domain: devops}
+helm: {display: Helm, aliases: [helm charts], domain: devops}
+terraform: {display: Terraform, aliases: [infrastructure as code, iac], domain: devops}
+ansible: {display: Ansible, aliases: [], domain: devops}
+jenkins: {display: Jenkins, aliases: [], domain: devops}
+cicd: {display: CI/CD, aliases: [ci cd, continuous integration, continuous delivery, github actions, gitlab ci], domain: devops}
+git: {display: Git, aliases: [version control, git version control], domain: tools}
+linux: {display: Linux, aliases: [unix, ubuntu], domain: devops}
+bash: {display: Bash, aliases: [shell scripting, shell scripts], domain: devops}
+aws: {display: AWS, aliases: [amazon web services], domain: cloud}
+azure: {display: Azure, aliases: [microsoft azure], domain: cloud}
+gcp: {display: Google Cloud, aliases: [gcp, google cloud platform], domain: cloud}
+unit_testing: {display: Unit Testing, aliases: [automated testing, pytest, junit, jest, vitest, react testing library, test-driven development, tdd], domain: quality}
+e2e_testing: {display: End-to-End Testing, aliases: [e2e testing, cypress, playwright, selenium], domain: quality}
+oauth: {display: OAuth, aliases: [oauth2, oauth 2.0, openid connect, jwt], domain: security}
+web_security: {display: Web Security, aliases: [owasp, application security], domain: security}
+agile: {display: Agile, aliases: [scrum, kanban], domain: process}
