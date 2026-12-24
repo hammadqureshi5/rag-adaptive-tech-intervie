@@ -71,6 +71,15 @@ class GeneratedRow(SQLModel, table=True):
     created_at: datetime = Field(default_factory=now)
 
 
+class SurveyRow(SQLModel, table=True):
+    """Candidate experience survey. Kept apart from the interview so recruiters do not see it."""
+    __tablename__ = "survey"
+    interview_id: str = Field(primary_key=True)
+    ratings: dict = Field(sa_column=Column(JSON))
+    comment: str = ""
+    created_at: datetime = Field(default_factory=now)
+
+
 def make_engine(path: Path):
     path.parent.mkdir(parents=True, exist_ok=True)
     engine = create_engine(f"sqlite:///{path.as_posix()}", connect_args={"check_same_thread": False, "timeout": 30})

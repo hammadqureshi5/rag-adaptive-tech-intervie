@@ -11,7 +11,7 @@ from sqlmodel import delete, func, select
 from app import workflow
 from app.api.deps import RuntimeDep, require_admin
 from app.api.uploads import read_upload
-from app.core.db import GeneratedRow, InterviewRow, Job
+from app.core.db import GeneratedRow, InterviewRow, Job, SurveyRow
 from app.core.logging import read_events
 from app.ingest.cv_parser import CVParseError, parse_cv
 from app.models.schemas import JDProfile, JDSkill, Seniority
@@ -162,6 +162,7 @@ def delete_interview(session_id: str, rt: RuntimeDep) -> None:
         with rt.db() as db:
             db.exec(delete(GeneratedRow).where(GeneratedRow.interview_id == session_id,
                                                GeneratedRow.status != "approved"))
+            db.exec(delete(SurveyRow).where(SurveyRow.interview_id == session_id))
             db.exec(delete(InterviewRow).where(InterviewRow.id == session_id))
             db.commit()
         rt.log_path(session_id).unlink(missing_ok=True)

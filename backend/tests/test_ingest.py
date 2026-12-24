@@ -5,7 +5,7 @@ import pytest
 
 from app.core.logging import EventLog
 from app.core.settings import ROOT
-from app.ingest.anonymiser import anonymise, find_structured_pii
+from app.ingest.anonymiser import anonymise, find_structured_pii, hide_words
 from app.ingest.cv_extract import PIIDetectedError, extract_cv
 from app.ingest.cv_parser import CVParseError, parse_cv
 from app.ingest.jd_extract import extract_jd, seniority_from_title
@@ -71,6 +71,11 @@ def test_names_containing_a_skill_word_are_still_redacted(name, taxonomy):
     assert anonymise(name + rest, protected_terms=taxonomy.terms).text == "[NAME]" + rest
     by_ner = anonymise(f"Skills\nReported to {name}.", lambda t: [(name, "PERSON")], taxonomy.terms).text
     assert by_ner == "Skills\nReported to [NAME]."
+
+
+def test_hide_words_ignores_case_and_matches_whole_words():
+    assert hide_words("Acme Ltd, ACME and Acmeology. C++ at acme.", ["acme", "c++"]) == (
+        "[HIDDEN] Ltd, [HIDDEN] and Acmeology. [HIDDEN] at [HIDDEN].", 4)
 
 
 def test_anonymise_is_idempotent():

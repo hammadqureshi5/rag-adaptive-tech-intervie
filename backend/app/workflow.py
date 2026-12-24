@@ -12,7 +12,7 @@ from sqlmodel import select
 from app.core.db import GeneratedRow, InterviewRow, Job, now
 from app.core.runtime import Runtime
 from app.core.settings import Settings
-from app.ingest.anonymiser import AnonymisedText, anonymise
+from app.ingest.anonymiser import AnonymisedText, anonymise, hide_words
 from app.ingest.cv_extract import PIIDetectedError
 from app.ingest.cv_parser import CVParseError, parse_cv
 from app.ingest.jd_extract import extract_jd
@@ -80,13 +80,13 @@ def ingest(rt: Runtime, session_id: str, data: bytes, filename: str) -> None:
         update(rt, session_id, status="failed", error=UNEXPECTED)
 
 
-def redact_more(rt: Runtime, row: InterviewRow, names: list[str]) -> AnonymisedText:
+def redact_more(row: InterviewRow, words: list[str]) -> AnonymisedText:
     """Apply the extra words a candidate asked to hide."""
-    result = anonymise(row.cv_text, None, rt.current.taxonomy.terms, names)
+    text, hidden = hide_words(row.cv_text, words)
     counts = dict(row.redactions or {})
-    for tag, count in result.counts.items():
-        counts[tag] = counts.get(tag, 0) + count
-    return AnonymisedText(result.text, counts)
+    if hidden:
+        counts["HIDDEN"] = counts.get("HIDDEN", 0) + hidden
+    return AnonymisedText(text, counts)
 
 
 def prepare(rt: Runtime, session_id: str) -> None:

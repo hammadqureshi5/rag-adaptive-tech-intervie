@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+/* shadcn/ui token names. Pine green on warm paper; every text pair meets WCAG AA. */
+:root {
+  --background: #f7f6f2;
+  --foreground: #1d2623;
+  --card: #ffffff;
+  --muted: #ecebe4;
+  --muted-foreground: #56615c;
+  --border: #d8d7cd;
+  --input: #868f89;
+  --primary: #235c4e;
+  --primary-foreground: #ffffff;
+  --accent: #e2ede8;
+  --accent-foreground: #1b4a3f;
+  --warning: #fbefd5;
+  --warning-foreground: #774400;
+  --destructive: #a8321f;
+  --destructive-foreground: #ffffff;
+  --ring: #2f7a68;
+}
+
+.dark {
+  color-scheme: dark;
+  --background: #141a18;
+  --foreground: #e7ebe6;
+  --card: #1c2421;
+  --muted: #27302c;
+  --muted-foreground: #a7b3ad;
+  --border: #35403b;
+  --input: #74827b;
+  --primary: #83cdb7;
+  --primary-foreground: #0d211b;
+  --accent: #22392f;
+  --accent-foreground: #b4e3d4;
+  --warning: #3d2f12;
+  --warning-foreground: #f5cf85;
+  --destructive: #f0927f;
+  --destructive-foreground: #2b0b05;
+  --ring: #83cdb7;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-ring: var(--ring);
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  html {
+    overflow-y: scroll; /* a constant scrollbar, so pages of different heights do not shift */
+  }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    line-height: 1.55;
+  }
+  h1,
+  h2 {
+    text-wrap: balance;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

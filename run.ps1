@@ -1,8 +1,10 @@
 # Project commands for Windows. Usage:
 #   .\run.ps1 setup            create .venv and install everything
 #   .\run.ps1 demo [options]   simulated interviews (e.g. --candidate a --no-models)
-#   .\run.ps1 api                start the API on http://127.0.0.1:8000 (docs at /docs)
-#   .\run.ps1 test [options]   run the test suite
+#   .\run.ps1 dev              start the API and the website (http://localhost:5173)
+#   .\run.ps1 demo-link        create a sample job and print its interview link (needs dev running)
+#   .\run.ps1 api              start only the API on http://127.0.0.1:8000 (docs at /docs)
+#   .\run.ps1 test             run the backend and frontend tests
 # If scripts are blocked: powershell -ExecutionPolicy Bypass -File run.ps1 demo
 $Task = $args[0]
 $Rest = @($args | Select-Object -Skip 1)
@@ -35,10 +37,26 @@ try {
             & $Python -m pip install torch --index-url https://download.pytorch.org/whl/cpu; Assert-Success
             & $Python -m pip install -r requirements.in; Assert-Success
             & $Python -m spacy download en_core_web_sm; Assert-Success
+            Push-Location (Join-Path $Root 'frontend'); try { & npm.cmd ci; Assert-Success } finally { Pop-Location }
         }
         'demo' { & $Python -m app.cli demo @Rest; Assert-Success }
         'api' { & $Python -m uvicorn app.main:app --host 127.0.0.1 --port 8000 @Rest; Assert-Success }
-        'test' { & $Python -m pytest @Rest; Assert-Success }
-        default { Write-Host 'Usage: .\run.ps1 setup | demo | api | test'; exit 1 }
+        'demo-link' { & $Python -m app.cli demo-link; Assert-Success }
+        'dev' {
+            if (-not (Test-Path (Join-Path $Root 'frontend\node_modules'))) { throw 'Run .\run.ps1 setup first.' }
+            $api = Start-Process $Python -ArgumentList '-m','uvicorn','app.main:app','--host','127.0.0.1','--port','8000' -NoNewWindow -PassThru
+            try {
+                Push-Location (Join-Path $Root 'frontend')
+                & npm.cmd run dev
+            } finally {
+                Pop-Location
+                if (-not $api.HasExited) { & taskkill.exe /T /F /PID $api.Id | Out-Null }
+            }
+        }
+        'test' {
+            & $Python -m pytest @Rest; Assert-Success
+            Push-Location (Join-Path $Root 'frontend'); try { & npm.cmd test; Assert-Success } finally { Pop-Location }
+        }
+        default { Write-Host 'Usage: .\run.ps1 setup | dev | demo-link | demo | api | test'; exit 1 }
     }
 } finally { Pop-Location }

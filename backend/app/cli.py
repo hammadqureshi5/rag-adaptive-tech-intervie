@@ -96,14 +96,45 @@ def run_demo(services: Services, name: str, out=print):
     return session, report
 
 
+def demo_link(api: str = "http://127.0.0.1:8000", site: str = "http://localhost:5173") -> None:
+    import getpass
+    import os
+    import time
+
+    import httpx
+
+    password = os.environ.get("INTERVIEW_ADMIN_PASSWORD") or getpass.getpass("Admin password: ")
+    try:
+        with httpx.Client(base_url=api, timeout=30) as http:
+            login = http.post("/api/auth/login", json={"password": password})
+            if login.status_code == 401:
+                sys.exit("Wrong admin password.")
+            http.headers["Authorization"] = f"Bearer {login.raise_for_status().json()['token']}"
+            body = yaml.safe_load((ROOT / "data/sample_jds/junior_backend.yaml").read_text("utf-8"))
+            job = http.post("/api/jobs", json=body).raise_for_status().json()
+            while job["status"] == "processing":
+                time.sleep(0.5)
+                job = http.get(f"/api/jobs/{job['id']}").raise_for_status().json()
+    except httpx.TransportError:
+        sys.exit("The server is not running. Start it with: .\\run.ps1 dev")
+    if job["status"] != "ready":
+        sys.exit(job["error"])
+    print(f"Interview link for '{job['title']}':\n  {site}/apply/{job['link_token']}")
+    print(f"Sample CVs to upload are in {ROOT / 'data' / 'synthetic_cvs'}")
+
+
 def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser(prog="app.cli")
-    demo = parser.add_subparsers(dest="command", required=True).add_parser("demo")
+    commands = parser.add_subparsers(dest="command", required=True)
+    demo = commands.add_parser("demo", help="simulated interviews in the terminal")
+    commands.add_parser("demo-link", help="create a sample job on the running server and print its interview link")
     demo.add_argument("--candidate", choices=[*DEMOS, "all"], default="all")
     demo.add_argument("--no-models", action="store_true", help="lexical stand-ins instead of SBERT")
     demo.add_argument("--mode", choices=["hybrid", "bank_only", "generate_only", "generate_no_retrieval"])
     args = parser.parse_args()
+    if args.command == "demo-link":
+        return demo_link()
     settings = load_settings()
     if args.mode:
         settings.generation.mode = args.mode

@@ -88,7 +88,7 @@ def test_full_flow_and_replay(client):
     assert review["status"] == "review" and "[EMAIL]" in review["redacted_cv"]
     assert client.rt.current.llm.prompts and not any(p.task == "cv_extraction" for p in client.rt.current.llm.prompts)
 
-    client.post(f"/api/interview/{token}/confirm", json={"hide": ["inventory"]})
+    client.post(f"/api/interview/{token}/confirm", json={"hide": ["INVENTORY"]})
     assert state(client, token)["status"] == "ready"
     client.post(f"/api/interview/{token}/start")
     first = state(client, token)["question"]
@@ -101,7 +101,7 @@ def test_full_flow_and_replay(client):
     assert detail["answered"] == 8 and [t["number"] for t in detail["transcript"]] == list(range(1, 9))
     assert detail["fit_score"] == detail["report"]["fit_score"]
     log = client.get(f"/api/interviews/{detail['id']}/log", headers=client.admin).text
-    assert "inventory" not in log and "Real Name" not in log and "example.com" not in log
+    assert "inventory" not in log.lower() and "Real Name" not in log and "example.com" not in log
 
     result = client.post(f"/api/interviews/{detail['id']}/replay", headers=client.admin).json()
     assert result["matches"], result["differences"]
@@ -185,6 +185,24 @@ def test_repeated_advance_keeps_the_draft(client):
     client.put(f"/api/interview/{token}/draft", json={"question_id": question["id"], "text": "half"})
     workflow.advance(client.rt, only_interview(client, job)["id"])
     assert state(client, token)["question"]["draft"] == "half"
+
+
+def test_survey_is_stored_once_and_separately(client):
+    job = make_job(client)
+    token = begin(client, job)
+    send = lambda ratings: client.post(f"/api/interview/{token}/survey", json={"ratings": ratings, "comment": " ok "}).status_code
+    assert send({"fairness": 4}) == 409  # not finished yet
+    assert finish(client, token)["survey"] == "open"
+    assert [send({"fairness": 6}), send({"other": 3}), send({})] == [422, 422, 422]
+    assert send({"fairness": 4, "clarity": 5}) == 201
+    assert send({"fairness": 1}) == 409
+    assert state(client, token)["survey"] == "done"
+    [stored] = client.get("/api/admin/surveys", headers=client.admin).json()
+    assert stored["ratings"] == {"fairness": 4, "clarity": 5} and stored["comment"] == "ok"
+    detail = only_interview(client, job)
+    assert "survey" not in detail
+    client.delete(f"/api/interviews/{detail['id']}", headers=client.admin)
+    assert client.get("/api/admin/surveys", headers=client.admin).json() == []
 
 
 def test_double_submit_is_rejected(client):

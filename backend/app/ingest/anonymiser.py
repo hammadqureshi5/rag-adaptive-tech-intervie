@@ -182,6 +182,19 @@ def anonymise(text: str, ner: NerFunction | None = None,
     return AnonymisedText(text, counts)
 
 
+def hide_words(text: str, words: Iterable[str]) -> tuple[str, int]:
+    """Replace whole words or phrases the candidate chose, ignoring case, with [HIDDEN].
+
+    Unlike `anonymise` this honours the request even for skill names.
+    The review page previews the same rule (frontend/src/lib/redaction.ts).
+    """
+    total = 0
+    for word in sorted({w.strip() for w in words if w.strip()}, key=lambda w: (-len(w), w)):
+        text, count = re.subn(rf"(?<!\w){re.escape(word)}(?!\w)", "[HIDDEN]", text, flags=re.I)
+        total += count
+    return text, total
+
+
 def find_structured_pii(text: str,
                         protected_terms: set[str] | frozenset[str] = frozenset()) -> list[str]:
     """Kinds of identifier still present. Returns kinds, not values, so it is safe to log."""

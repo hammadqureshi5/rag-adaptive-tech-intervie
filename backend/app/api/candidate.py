@@ -5,7 +5,7 @@ Responses never include tiers, key points, question source or (by default) score
 from __future__ import annotations
 
 import time
-from typing import Annotated, Any
+from typing import Annotated, Any, Literal
 
 from fastapi import APIRouter, BackgroundTasks, File, Form, HTTPException, UploadFile
 from pydantic import BaseModel, Field
@@ -14,7 +14,7 @@ from sqlmodel import select
 from app import workflow
 from app.api.deps import RuntimeDep
 from app.api.uploads import read_upload
-from app.core.db import InterviewRow, Job, now
+from app.core.db import InterviewRow, Job, SurveyRow, now
 from app.core.runtime import cv_cipher
 from app.core.settings import Settings
 from app.models.schemas import JDProfile, SessionSnapshot
@@ -25,6 +25,16 @@ MAX_ANSWER = 20000
 
 class Confirm(BaseModel):
     hide: list[Annotated[str, Field(min_length=2, max_length=100)]] = Field(default=[], max_length=20)
+
+
+Rating = Annotated[int, Field(ge=1, le=5)]
+SurveyItem = Literal["job_relevance", "cv_relevance", "clarity", "difficulty", "fairness"]
+
+
+class Survey(BaseModel):
+    """1 = strongly disagree, 5 = strongly agree. Unanswered items are left out."""
+    ratings: dict[SurveyItem, Rating] = Field(min_length=1)
+    comment: str = Field(default="", max_length=2000)
 
 
 class Draft(BaseModel):
@@ -118,9 +128,10 @@ def interview_state(token: str, rt: RuntimeDep) -> dict[str, Any]:
             workflow.save(rt, session)
             row = workflow.load(rt, row.id)
     with rt.db() as db:
-        title = db.get(Job, row.job_id).title
-    view: dict[str, Any] = {"status": row.status, "step": row.step, "error": row.error, "job_title": title,
-                            "question": None}
+        job = db.get(Job, row.job_id)
+        surveyed = db.get(SurveyRow, row.id) is not None
+    view: dict[str, Any] = {"status": row.status, "step": row.step, "error": row.error, "job_title": job.title,
+                            "apply_link": job.link_token, "question": None}
     if row.status == "review":
         view.update(redacted_cv=row.cv_text, redactions=row.redactions)
     if row.settings:
@@ -130,6 +141,8 @@ def interview_state(token: str, rt: RuntimeDep) -> dict[str, Any]:
             view["max_questions"] = sum(s.remaining for s in snapshot.states)
         if row.status == "interviewing":
             view["question"] = _question_view(row, snapshot, cfg)
+        if row.status == "completed":
+            view["survey"] = "done" if surveyed else "open" if cfg.candidate.show_survey else "off"
         if row.status == "completed" and cfg.candidate.show_feedback:
             view["feedback"] = row.report["feedback"]
         if row.status == "completed" and cfg.candidate.show_scores:
@@ -145,7 +158,7 @@ def confirm_redaction(token: str, body: Confirm, rt: RuntimeDep, tasks: Backgrou
         row = workflow.load(rt, row.id)
         if row.status != "review":
             raise HTTPException(409, "The CV has already been confirmed.")
-        result = workflow.redact_more(rt, row, body.hide)
+        result = workflow.redact_more(row, body.hide)
         workflow.update(rt, row.id, status="processing", step="finding_skills", error=None, cv_text=result.text,
                         redactions=result.counts)
     tasks.add_task(workflow.prepare, rt, row.id)
@@ -203,3 +216,17 @@ def end_early(token: str, rt: RuntimeDep, tasks: BackgroundTasks) -> dict[str, s
         workflow.save(rt, session, status="reporting", step="reporting")
     tasks.add_task(workflow.advance, rt, row.id)
     return {"status": "reporting"}
+
+
+@router.post("/interview/{token}/survey", status_code=201)
+def submit_survey(token: str, body: Survey, rt: RuntimeDep) -> dict[str, bool]:
+    """Stored for research only. It has no effect on the report."""
+    row = _by_token(rt, token)
+    if row.status != "completed" or not Settings.model_validate(row.settings).candidate.show_survey:
+        raise HTTPException(409, "The survey is not open.")
+    with rt.session_lock(row.id), rt.db() as db:
+        if db.get(SurveyRow, row.id):
+            raise HTTPException(409, "You have already answered the survey.")
+        db.add(SurveyRow(interview_id=row.id, ratings=body.ratings, comment=body.comment.strip()))
+        db.commit()
+    return {"accepted": True}

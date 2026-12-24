@@ -19,7 +19,7 @@ from sqlmodel import select
 from app import workflow
 from app.api.deps import RuntimeDep, require_admin
 from app.api.uploads import read_upload
-from app.core.db import GeneratedRow
+from app.core.db import GeneratedRow, SurveyRow
 from app.core.runtime import LOCKED_SECTIONS, SettingsError
 from app.models.schemas import BankQuestion, Passage
 from app.retrieval.index import import_question_bank, save_question_bank
@@ -169,6 +169,13 @@ def reject(question_id: str, rt: RuntimeDep) -> None:
         row.status = "rejected"
         db.add(row)
         db.commit()
+
+
+# ---- Candidate survey ----
+@router.get("/surveys")
+def list_surveys(rt: RuntimeDep) -> list[dict[str, Any]]:
+    with rt.db() as db:
+        return [r.model_dump() for r in db.exec(select(SurveyRow).order_by(SurveyRow.created_at)).all()]
 
 
 # ---- Passages ----

@@ -1,0 +1,50 @@
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { FileQuestion } from "lucide-react";
+import { useState } from "react";
+import { BrowserRouter, Route, Routes } from "react-router";
+import { Toaster } from "sonner";
+import { ApiError } from "@/api/client";
+import { Shell } from "@/components/Shell";
+import { StatusMessage } from "@/components/StatusMessage";
+import { ApplyPage } from "@/pages/candidate/ApplyPage";
+import { InterviewPage } from "@/pages/candidate/InterviewPage";
+
+export function makeQueryClient() {
+  return new QueryClient({
+    // The default network mode silently pauses requests while offline, which looks like
+    // endless loading. "always" lets them fail, so the page can say what is wrong.
+    defaultOptions: {
+      mutations: { networkMode: "always" },
+      queries: {
+        networkMode: "always",
+        // Retry network trouble, not definite answers such as "not found".
+        retry: (count, error) => !(error instanceof ApiError && error.status < 500) && count < 2,
+      },
+    },
+  });
+}
+
+export function App() {
+  const [client] = useState(makeQueryClient);
+  return (
+    <QueryClientProvider client={client}>
+      <BrowserRouter>
+        <Routes>
+          <Route path="/apply/:link" element={<ApplyPage />} />
+          <Route path="/interview/:token" element={<InterviewPage />} />
+          <Route
+            path="*"
+            element={
+              <Shell>
+                <StatusMessage icon={FileQuestion} title="There is no page here">
+                  Open the interview link you were sent. If it does not work, ask the person who sent it for a new one.
+                </StatusMessage>
+              </Shell>
+            }
+          />
+        </Routes>
+      </BrowserRouter>
+      <Toaster position="top-center" toastOptions={{ className: "!bg-card !text-foreground !border-border !font-sans" }} />
+    </QueryClientProvider>
+  );
+}

@@ -52,6 +52,8 @@ class LoggedLLM(LLMClient):
 
 def _compare(a: Any, b: Any, path: str, found: list[str]) -> float:
     if isinstance(a, dict) and isinstance(b, dict):
+        if ".settings" in path or path.endswith("session_config"):
+            b = {k: v for k, v in b.items() if k in a}  # settings added since the session ran
         return max((_compare(a.get(k), b.get(k), f"{path}.{k}", found)
                     for k in sorted(a.keys() | b.keys()) if k not in VOLATILE), default=0.0)
     if isinstance(a, list) and isinstance(b, list) and len(a) == len(b):

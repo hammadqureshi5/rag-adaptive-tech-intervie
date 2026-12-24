@@ -79,6 +79,7 @@ candidate:                  # what the candidate may see
   show_scores: false
   show_skill: true
   show_feedback: false
+  show_survey: true
 
 uploads:
   max_mb: 5

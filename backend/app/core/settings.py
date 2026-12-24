@@ -110,6 +110,7 @@ class CandidateSettings(_Section):
     show_scores: bool
     show_skill: bool
     show_feedback: bool
+    show_survey: bool = True  # default keeps settings stored before M3 readable
 
 
 class UploadSettings(_Section):
