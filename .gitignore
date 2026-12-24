@@ -7,6 +7,13 @@ logs/
 data/.cache/
 data/raw_cvs/
 *.db
+*.db-shm
+*.db-wal
 node_modules/
 dist/
 backend/eval/results/
+# Study data can contain participants' answers
+data/scoring_dataset.csv
+data/retrieval_labels.csv
+data/extraction_labels.csv
+data/judgements.csv

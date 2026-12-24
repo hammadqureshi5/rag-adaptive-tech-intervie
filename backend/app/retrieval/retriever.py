@@ -16,7 +16,17 @@ class Hit:
     score: float  # normalised re-ranker score in (0, 1)
 
 
-def build_query(skill: MatchedSkill) -> str:
+def bank_query(skill: MatchedSkill) -> str:
+    """JD requirement context + skill name, WITHOUT CV evidence.
+
+    With CV evidence in the query, the re-ranker score (and so whether a candidate got a
+    bank or a generated question) depended on how much their CV said about the skill.
+    Now every candidate for a job gets the same scores for the same skill and tier.
+    """
+    return " ".join(p.strip() for p in (skill.jd_context, skill.display) if p.strip())
+
+
+def passage_query(skill: MatchedSkill) -> str:
     """JD requirement context + CV evidence for the skill + skill name."""
     return " ".join(p.strip() for p in (skill.jd_context, skill.cv_evidence, skill.display) if p.strip())
 
@@ -48,7 +58,7 @@ class Retriever:
         """Unasked bank questions for exactly this skill and tier."""
         bank = self._kb.questions
         allowed = bank.ids_where(lambda q: q.skill == skill.key and q.tier == tier) - exclude
-        return self._search("question", bank, lambda q: q.question, build_query(skill), allowed,
+        return self._search("question", bank, lambda q: q.question, bank_query(skill), allowed,
                             self._cfg.keep_questions, log, skill=skill.key, tier=tier)
 
     def passages(self, skill: MatchedSkill, log=None) -> list[Hit]:
@@ -56,7 +66,7 @@ class Retriever:
         corpus = self._kb.passages
         allowed = corpus.ids_where(lambda p: p.skill == skill.key)
         relaxed = not allowed
-        hits = self._search("passage", corpus, lambda p: f"{p.title}. {p.text}", build_query(skill),
+        hits = self._search("passage", corpus, lambda p: f"{p.title}. {p.text}", passage_query(skill),
                             set(corpus.items) if relaxed else allowed, self._cfg.keep_passages, log,
                             skill=skill.key, skill_filter_relaxed=relaxed)
         return [h for h in hits if h.score >= self._cfg.relaxed_min_score] if relaxed else hits

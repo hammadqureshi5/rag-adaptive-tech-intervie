@@ -21,7 +21,8 @@ from app.api.deps import RuntimeDep, require_admin
 from app.api.uploads import read_upload
 from app.core.db import GeneratedRow, SurveyRow
 from app.core.runtime import LOCKED_SECTIONS, SettingsError
-from app.models.schemas import BankQuestion, Passage
+from app.llm.base import LLMCallError, LLMOutputError, render_prompt, wrap_data
+from app.models.schemas import BankQuestion, CVProfile, Passage
 from app.retrieval.index import import_question_bank, save_question_bank
 from app.skills.taxonomy import Taxonomy
 
@@ -306,6 +307,20 @@ def delete_skill(key: str, rt: RuntimeDep) -> None:
 
 
 # ---- Settings ----
+@router.post("/test-model")
+def test_model(rt: RuntimeDep) -> dict[str, Any]:
+    """Send one short synthetic CV to the configured model and report what came back."""
+    prompt = render_prompt("cv_extraction", cv=wrap_data(
+        "cv_data", "SYNTHETIC TEST CV\nPython: advanced, 5 years. Built web services.\nDocker: beginner."))
+    try:
+        result = rt.current.llm.generate_json(prompt, CVProfile)
+    except (LLMCallError, LLMOutputError) as exc:
+        return {"ok": False, "provider": rt.settings.llm.provider, "message": str(exc)}
+    return {"ok": True, "provider": rt.settings.llm.provider, "model": result.raw.model, "latency_s": result.latency_s,
+            "input_tokens": result.raw.input_tokens, "output_tokens": result.raw.output_tokens,
+            "repaired": result.repaired, "skills": [s.name for s in result.data.skills]}
+
+
 @router.get("/settings")
 def get_settings(rt: RuntimeDep) -> dict[str, Any]:
     return {"values": rt.settings.model_dump(mode="json"), "locked": sorted(LOCKED_SECTIONS),

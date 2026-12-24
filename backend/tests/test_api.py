@@ -269,6 +269,15 @@ def test_llm_outage_can_be_retried(client, monkeypatch):
     assert state(client, token)["status"] == "ready"
 
 
+def test_settings_variable_redirects_every_file(project, monkeypatch):
+    """Without this, tests and second studies would silently edit the main project's data."""
+    monkeypatch.setenv("INTERVIEW_SETTINGS", str(project / "settings.yaml"))
+    rt = Runtime(use_models=False)
+    assert rt.settings_path == project / "settings.yaml"
+    assert all(project in p.parents for p in (rt.files.bank, rt.files.taxonomy, rt.files.passages, rt.logs))
+    rt.engine.dispose()
+
+
 def test_admin_routes_need_a_login(client):
     assert client.post("/api/auth/login", json={"password": "wrong"}).status_code == 401
     public = ("/api/apply/", "/api/interview/", "/api/auth/", "/api/health")

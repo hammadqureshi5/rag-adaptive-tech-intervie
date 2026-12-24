@@ -2,7 +2,7 @@
 export function RichText({ text }: { text: string }) {
   return text.split(/```[^\n`]*\n?([\s\S]*?)```/).map((part, i) =>
     i % 2 === 1 ? (
-      <pre key={i} className="my-3 overflow-x-auto rounded-md bg-muted p-4 font-mono text-sm font-normal">
+      <pre key={i} className="my-3 relative overflow-x-auto rounded-md bg-muted p-4 font-mono text-sm font-normal">
         <code>{part.trimEnd()}</code>
       </pre>
     ) : (

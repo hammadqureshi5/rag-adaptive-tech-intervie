@@ -1,0 +1,38 @@
+kind,file,skill,synthetic
+cv,../synthetic_cvs/candidate_a_junior_backend.docx,Python,1
+cv,../synthetic_cvs/candidate_a_junior_backend.docx,Flask,1
+cv,../synthetic_cvs/candidate_a_junior_backend.docx,SQL,1
+cv,../synthetic_cvs/candidate_a_junior_backend.docx,REST API,1
+cv,../synthetic_cvs/candidate_a_junior_backend.docx,Git,1
+cv,../synthetic_cvs/candidate_a_junior_backend.docx,HTML,1
+cv,../synthetic_cvs/candidate_b_mid_frontend.pdf,React,1
+cv,../synthetic_cvs/candidate_b_mid_frontend.pdf,TypeScript,1
+cv,../synthetic_cvs/candidate_b_mid_frontend.pdf,JavaScript,1
+cv,../synthetic_cvs/candidate_b_mid_frontend.pdf,CSS,1
+cv,../synthetic_cvs/candidate_b_mid_frontend.pdf,Unit Testing,1
+cv,../synthetic_cvs/candidate_b_mid_frontend.pdf,Node.js,1
+cv,../synthetic_cvs/candidate_c_senior_data.docx,Python,1
+cv,../synthetic_cvs/candidate_c_senior_data.docx,SQL,1
+cv,../synthetic_cvs/candidate_c_senior_data.docx,Apache Spark,1
+cv,../synthetic_cvs/candidate_c_senior_data.docx,Apache Airflow,1
+cv,../synthetic_cvs/candidate_c_senior_data.docx,Docker,1
+cv,../synthetic_cvs/candidate_c_senior_data.docx,Scala,1
+jd,../sample_jds/junior_backend.yaml,Python,1
+jd,../sample_jds/junior_backend.yaml,SQL,1
+jd,../sample_jds/junior_backend.yaml,REST API,1
+jd,../sample_jds/junior_backend.yaml,Git,1
+jd,../sample_jds/junior_backend.yaml,Docker,1
+jd,../sample_jds/junior_backend.yaml,PostgreSQL,1
+jd,../sample_jds/mid_frontend.yaml,React,1
+jd,../sample_jds/mid_frontend.yaml,TypeScript,1
+jd,../sample_jds/mid_frontend.yaml,CSS,1
+jd,../sample_jds/mid_frontend.yaml,REST API,1
+jd,../sample_jds/mid_frontend.yaml,Unit Testing,1
+jd,../sample_jds/mid_frontend.yaml,Docker,1
+jd,../sample_jds/senior_data_engineer.yaml,Python,1
+jd,../sample_jds/senior_data_engineer.yaml,SQL,1
+jd,../sample_jds/senior_data_engineer.yaml,Apache Spark,1
+jd,../sample_jds/senior_data_engineer.yaml,Apache Airflow,1
+jd,../sample_jds/senior_data_engineer.yaml,Data Warehousing,1
+jd,../sample_jds/senior_data_engineer.yaml,Apache Kafka,1
+jd,../sample_jds/senior_data_engineer.yaml,Docker,1

@@ -125,6 +125,8 @@ class PathSettings(_Section):
     logs: str
     database: str
     raw_cvs: str
+    evaluation_data: str = "data"
+    evaluation_results: str = "backend/eval/results"
 
 
 class Settings(_Section):
@@ -159,7 +161,12 @@ def _apply_env(raw: dict[str, Any], env: dict[str, str]) -> None:
         node[leaf] = yaml.safe_load(value)
 
 
+def settings_file() -> Path:
+    """INTERVIEW_SETTINGS selects another settings file (a second study, or tests)."""
+    return Path(os.environ.get("INTERVIEW_SETTINGS") or ROOT / "config" / "settings.yaml")
+
+
 def load_settings(path: Path | None = None, env: dict[str, str] | None = None) -> Settings:
-    raw = yaml.safe_load((path or ROOT / "config" / "settings.yaml").read_text("utf-8"))
+    raw = yaml.safe_load((path or settings_file()).read_text("utf-8"))
     _apply_env(raw, dict(os.environ) if env is None else env)
     return Settings.model_validate(raw)

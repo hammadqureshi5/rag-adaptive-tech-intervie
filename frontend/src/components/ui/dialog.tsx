@@ -1,4 +1,5 @@
-import { AlertDialog } from "radix-ui";
+import { X } from "lucide-react";
+import { AlertDialog, Dialog } from "radix-ui";
 import type { ReactNode } from "react";
 
 interface ConfirmDialogProps {
@@ -25,5 +26,24 @@ export function ConfirmDialog({ open, onOpenChange, title, children, actions }: 
         </AlertDialog.Content>
       </AlertDialog.Portal>
     </AlertDialog.Root>
+  );
+}
+
+/** Larger dialog for forms. Closes with Escape or the button, not by clicking outside, so work is not lost. */
+export function FormDialog({ title, onClose, children }: { title: string; onClose: () => void; children: ReactNode }) {
+  return (
+    <Dialog.Root open onOpenChange={(open) => !open && onClose()}>
+      <Dialog.Portal>
+        <Dialog.Overlay className="fixed inset-0 z-40 bg-black/50" />
+        <Dialog.Content aria-describedby={undefined} onInteractOutside={(e) => e.preventDefault()}
+                        className="fixed top-1/2 left-1/2 z-50 max-h-[92dvh] w-[calc(100vw-1.5rem)] max-w-2xl -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-xl border bg-card p-6">
+          <div className="flex items-start justify-between gap-4">
+            <Dialog.Title className="text-xl font-semibold">{title}</Dialog.Title>
+            <Dialog.Close aria-label="Close" className="cursor-pointer rounded-md p-2 hover:bg-muted"><X className="size-4" aria-hidden /></Dialog.Close>
+          </div>
+          {children}
+        </Dialog.Content>
+      </Dialog.Portal>
+    </Dialog.Root>
   );
 }

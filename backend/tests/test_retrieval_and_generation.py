@@ -86,6 +86,15 @@ def test_question_filters_and_logged_stages(services):
     assert {"query", "bm25", "dense", "rrf", "rerank", "final"} <= set(log.of("retrieval")[0])
 
 
+def test_bank_scores_do_not_depend_on_the_cv(services):
+    scores = lambda evidence: [(h.item.id, h.score) for h in services.retriever.questions(
+        plan(cv_evidence=evidence), 2, set())]
+    assert scores("") == scores("Built generators, decorators and a profiler for large file processing")
+    log = EventLog("t")
+    services.retriever.passages(plan(cv_evidence="Built generators"), log)
+    assert "Built generators" in log.of("retrieval")[0]["query"]  # still used to find passages
+
+
 def test_passage_filter_and_relaxation(services):
     assert {h.item.skill for h in services.retriever.passages(plan())} == {"python"}
     log = EventLog("t")

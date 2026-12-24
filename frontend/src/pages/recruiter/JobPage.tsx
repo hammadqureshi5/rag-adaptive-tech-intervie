@@ -216,7 +216,7 @@ function Candidates({ jobId }: { jobId: string }) {
           <p className="mt-2">Nobody has applied yet. Send the interview link to get started.</p>
         </div>
       ) : (
-        <div className="overflow-x-auto border-t" tabIndex={0} role="region" aria-label="Candidates table">
+        <div className="relative overflow-x-auto border-t" tabIndex={0} role="region" aria-label="Candidates table">
           <table className="w-full min-w-2xl text-left">
             <thead className="border-b text-sm">
               <tr>

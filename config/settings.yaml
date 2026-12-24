@@ -92,3 +92,5 @@ paths:
   logs: logs
   database: data/app.db
   raw_cvs: data/raw_cvs
+  evaluation_data: data
+  evaluation_results: backend/eval/results

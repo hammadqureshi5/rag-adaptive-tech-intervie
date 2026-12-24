@@ -11,7 +11,7 @@ import { RichText } from "@/components/RichText";
 import { Button } from "@/components/ui/button";
 import { ConfirmDialog } from "@/components/ui/dialog";
 import { Card, Skeleton } from "@/components/ui/primitives";
-import { assessedSkills, candidateName, capitalise, compareRows, percent, skillPath } from "@/lib/report";
+import { assessedSkills, candidateName, capitalise, compareRows, ESTIMATE_NOTE, estimateOf, percent, skillPath } from "@/lib/report";
 import { cn, errorMessage, formatClock } from "@/lib/utils";
 import { LoadError, PageTitle } from "./RecruiterApp";
 
@@ -94,9 +94,9 @@ export function InterviewDashboard({ detail }: { detail: InterviewDetail }) {
         {report && (
           <>
             <div className="grid gap-6 lg:grid-cols-2">
-              <Section title="Skills against the job" note="Estimated from the answers only, from 0 to 100.">
+              <Section title="Skills against the job" note={ESTIMATE_NOTE[report.fit_estimate]}>
                 <SkillRadar rows={compareRows([detail])} names={[name]} required={report.required_level}
-                            summary={`Estimated skill against a needed level of ${percent(report.required_level)}. ${assessed.map((s) => `${s.display} ${percent(s.evidence_estimate)}`).join(", ")}`} />
+                            summary={`Estimated skill against a needed level of ${percent(report.required_level)}. ${assessed.map((s) => `${s.display} ${percent(estimateOf(report, s))}`).join(", ")}`} />
               </Section>
               <Section title="Claimed and shown level" note="A skill needs at least two answers before a level is shown.">
                 <ClaimedVsShown skills={assessed} />
@@ -204,7 +204,7 @@ function Actions({ detail }: { detail: InterviewDetail }) {
 
 function SkillTable({ skills }: { skills: SkillReport[] }) {
   return (
-    <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="All skill numbers">
+    <div className="relative overflow-x-auto" tabIndex={0} role="region" aria-label="All skill numbers">
       <table className="w-full min-w-3xl text-left">
         <thead className="border-b text-sm">
           <tr>{["Skill", "Need", "Questions", "Mean score", "Estimate", "P start", "P final", "Tier", "Claimed", "Shown", "Verdict"].map((h) => <th key={h} className="py-2 pr-4 font-medium">{h}</th>)}</tr>

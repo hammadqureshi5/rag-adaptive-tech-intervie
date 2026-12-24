@@ -163,8 +163,16 @@ async function guarded<T>(call: (headers: Record<string, string>) => Promise<T>)
     throw error;
   }
 }
-const call = <T>(path: string, init: RequestInit & { json?: unknown } = {}) =>
+export const call = <T>(path: string, init: RequestInit & { json?: unknown } = {}) =>
   guarded((headers) => request<T>(path, { ...init, headers }));
+
+/** Downloads need the sign-in header, so a plain link would not work. */
+export async function saveFile(path: string, name: string) {
+  const response = await guarded((headers) => send(path, { headers }));
+  const url = URL.createObjectURL(await response.blob());
+  Object.assign(document.createElement("a"), { href: url, download: name }).click();
+  setTimeout(() => URL.revokeObjectURL(url), 10000);
+}
 
 export type ExportKind = "pdf" | "skills" | "answers";
 
@@ -188,14 +196,6 @@ export const recruiterApi = {
   deleteInterview: (id: string) => call<void>(`/interviews/${id}`, { method: "DELETE" }),
   replay: (id: string) => call<ReplayResult>(`/interviews/${id}/replay`, { method: "POST" }),
   taxonomy: () => call<Record<string, { display: string }>>("/admin/taxonomy"),
-  async download(id: string, kind: ExportKind) {
-    const response = await guarded((headers) => send(`/interviews/${id}/export?kind=${kind}`, { headers }));
-    const url = URL.createObjectURL(await response.blob());
-    const link = Object.assign(document.createElement("a"), {
-      href: url,
-      download: kind === "pdf" ? `${id}.pdf` : `${id}-${kind}.csv`,
-    });
-    link.click();
-    setTimeout(() => URL.revokeObjectURL(url), 10000);
-  },
+  download: (id: string, kind: ExportKind) =>
+    saveFile(`/interviews/${id}/export?kind=${kind}`, kind === "pdf" ? `${id}.pdf` : `${id}-${kind}.csv`),
 };

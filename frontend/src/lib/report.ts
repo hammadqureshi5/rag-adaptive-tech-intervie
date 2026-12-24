@@ -1,5 +1,5 @@
 /** Turns API data into chart rows. Everything shown is a stored number; nothing is rescored here. */
-import type { InterviewDetail, Level, SkillReport } from "@/api/recruiter";
+import type { InterviewDetail, Level, Report, SkillReport } from "@/api/recruiter";
 
 export const LEVELS: Level[] = ["beginner", "intermediate", "advanced"];
 export const levelNumber = (level: Level | null) => (level ? LEVELS.indexOf(level) + 1 : null);
@@ -13,6 +13,15 @@ export const formatDate = (iso: string) =>
 
 /** Skills the job asked for that got at least one answer. */
 export const assessedSkills = (skills: SkillReport[]) => skills.filter((s) => s.weight > 0 && s.questions > 0);
+
+/** The same estimate the headline fit score uses, so charts and headline never disagree. */
+export const estimateOf = (report: Report, skill: SkillReport) =>
+  report.fit_estimate === "p_t" ? skill.p_final : skill.evidence_estimate;
+
+export const ESTIMATE_NOTE: Record<Report["fit_estimate"], string> = {
+  evidence_only: "Estimated from the answers only, from 0 to 100.",
+  p_t: "The final estimate (P) for each skill, from 0 to 100. It starts from the CV and moves with each answer.",
+};
 
 export interface PathPoint {
   /** 0 is the starting estimate, then 1, 2, ... for this skill's answers. */
@@ -46,7 +55,7 @@ export function compareRows(details: InterviewDetail[]): CompareRow[] {
   details.forEach((detail, i) =>
     assessedSkills(detail.report?.skills ?? []).forEach((s) => {
       const row = rows.get(s.key) ?? { key: s.key, display: s.display, values: details.map(() => null) };
-      row.values[i] = s.evidence_estimate;
+      row.values[i] = estimateOf(detail.report!, s);
       rows.set(s.key, row);
     }),
   );

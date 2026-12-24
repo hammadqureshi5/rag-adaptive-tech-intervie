@@ -14,7 +14,7 @@ from sqlmodel import Session
 from app.core.db import make_engine
 from app.core.knowledge import KnowledgeFiles
 from app.core.logging import EventLog
-from app.core.settings import ROOT, Settings, load_settings
+from app.core.settings import Settings, load_settings, settings_file
 from app.pipeline import Models, Services
 
 # Not editable at runtime: changing these needs a restart (or would break provenance).
@@ -32,7 +32,7 @@ def cv_cipher() -> Fernet | None:
 
 class Runtime:
     def __init__(self, settings_path: Path | None = None, use_models: bool = True):
-        self.settings_path = settings_path or ROOT / "config" / "settings.yaml"
+        self.settings_path = settings_path or settings_file()
         self.settings = load_settings(self.settings_path)
         self.engine = make_engine(self.settings.resolve(self.settings.paths.database))
         self.models = Models.load(self.settings, use_models)

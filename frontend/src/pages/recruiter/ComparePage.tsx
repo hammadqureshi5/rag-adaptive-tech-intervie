@@ -7,7 +7,7 @@ import { FitBar, SkillRadar } from "@/charts/charts";
 import { StatusMessage } from "@/components/StatusMessage";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/primitives";
-import { candidateName, compareRows, percent } from "@/lib/report";
+import { candidateName, compareRows, ESTIMATE_NOTE, percent } from "@/lib/report";
 import { formatClock } from "@/lib/utils";
 import { Section, Uncalibrated } from "./InterviewDetailPage";
 import { MAX_COMPARE } from "./JobPage";
@@ -52,12 +52,12 @@ export function Comparison({ details }: { details: InterviewDetail[] }) {
   return (
     <div className="space-y-6">
       {reports.some((r) => !r.calibrated) && <Uncalibrated />}
-      <Section title="Skills against the job" note="Estimated from the answers only, from 0 to 100. Candidates get different questions, so treat small gaps as no difference.">
+      <Section title="Skills against the job" note={`${ESTIMATE_NOTE[reports[0]!.fit_estimate]} Candidates get different questions, so treat small gaps as no difference.`}>
         <SkillRadar rows={rows} names={names} required={reports[0]!.required_level}
                     summary={`Skill estimates for ${names.join(", ")}. The table below lists every value.`} />
       </Section>
       <Section title="Side by side">
-        <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Side by side">
+        <div className="relative overflow-x-auto" tabIndex={0} role="region" aria-label="Side by side">
           <table className="w-full min-w-xl text-left">
             <thead className="border-b">
               <tr>

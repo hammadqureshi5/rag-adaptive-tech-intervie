@@ -44,3 +44,18 @@ export const Progress = ({ value, className, ...props }: ComponentProps<typeof P
     <ProgressPrimitive.Indicator className="h-full rounded-full bg-primary transition-[width] duration-500" style={{ width: `${value}%` }} />
   </ProgressPrimitive.Root>
 );
+
+export const Select = ({ className, ...props }: ComponentProps<"select">) => (
+  <select className={cn("h-11 rounded-md border border-input bg-card px-3 text-base", className)} {...props} />
+);
+
+/** Label, optional help and control. The control must use `id`. */
+export function Field({ id, label, help, children, className }: { id: string; label: string; help?: string; children: React.ReactNode; className?: string }) {
+  return (
+    <div className={className}>
+      <label htmlFor={id} className="font-medium">{label}</label>
+      {help && <p id={`${id}-help`} className="text-sm text-muted-foreground">{help}</p>}
+      <div className="mt-1.5">{children}</div>
+    </div>
+  );
+}

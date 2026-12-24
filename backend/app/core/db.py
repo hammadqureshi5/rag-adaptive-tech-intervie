@@ -80,6 +80,20 @@ class SurveyRow(SQLModel, table=True):
     created_at: datetime = Field(default_factory=now)
 
 
+class RatingRow(SQLModel, table=True):
+    """One expert's rating of one blinded question. The generation mode is not stored here."""
+    __tablename__ = "rating"
+    set_id: str = Field(primary_key=True)
+    item_id: str = Field(primary_key=True)
+    rater: str = Field(primary_key=True)
+    correctness: int
+    relevance: int
+    clarity: int
+    difficulty: int
+    factual_error: bool
+    comment: str = ""
+
+
 def make_engine(path: Path):
     path.parent.mkdir(parents=True, exist_ok=True)
     engine = create_engine(f"sqlite:///{path.as_posix()}", connect_args={"check_same_thread": False, "timeout": 30})
